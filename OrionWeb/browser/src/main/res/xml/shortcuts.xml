@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Il tasto rapido dell'icona dell'app (tenendola premuta): apre la schermata del mouse e della tastiera Bluetooth. La attività non è
+     esportata: la avvia il sistema a nome dell'app -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="bt_input"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_bt"
+        android:shortcutShortLabel="@string/bt_input_shortcut"
+        android:shortcutLongLabel="@string/bt_input_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.fcaronte.aabrowser.BtInputActivity"
+            android:targetPackage="com.fcaronte.aabrowser" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="direct_connect"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_connect"
+        android:shortcutShortLabel="@string/direct_connect_shortcut"
+        android:shortcutLongLabel="@string/direct_connect_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.fcaronte.aabrowser.direct.DirectConnectActivity"
+            android:targetPackage="com.fcaronte.aabrowser" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutShortLabel="@string/settings_shortcut"
+        android:shortcutLongLabel="@string/settings_shortcut_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.fcaronte.aabrowser.MainActivity"
+            android:targetPackage="com.fcaronte.aabrowser">
+            <extra android:name="com.fcaronte.aabrowser.OPEN_SETTINGS" android:value="true" />
+        </intent>
+    </shortcut>
+</shortcuts>

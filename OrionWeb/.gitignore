@@ -1,0 +1,41 @@
+# IDE & Gradle
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.bak
+
+# Android specific
+*.apk
+*.ap_
+*.dex
+*.class
+.kotlin/
+
+# Project artifacts & documentation
+.artifacts/
+*.artifact.md
+
+# Signing files (VERY IMPORTANT)
+*.jks
+*.keystore
+*.p12
+signing.properties
+
+# Secrets
+google-services.json
+secrets.xml
+
+# System files
+thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Cartelle di build dei moduli
+/aap/build/
+/hiddenstubs/build/

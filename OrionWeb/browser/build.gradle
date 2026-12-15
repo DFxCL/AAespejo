@@ -1,0 +1,141 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace "com.fcaronte.aabrowser"
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+
+    defaultConfig {
+        applicationId "com.fcaronte.aabrowser"
+        // Android 8.1 (API 27) per gli stereo Android: in prova, senza adattare l'app apposta per loro
+        minSdk 27
+        targetSdk 37
+        versionCode 25
+        versionName "3.2.1"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+
+    buildFeatures {
+        compose true
+        buildConfig true
+        aidl true
+    }
+
+    signingConfigs {
+        config {
+            def keystoreFileEnv = System.getenv('KEYSTORE_FILE')
+            def keystorePasswordEnv = System.getenv('KEYSTORE_PASSWORD')
+            def keyAliasEnv = System.getenv('KEY_ALIAS')
+            def keyPasswordEnv = System.getenv('KEY_PASSWORD')
+
+            def propFile = rootProject.file('signing.properties')
+            def signingProps = new Properties()
+
+            if (keystoreFileEnv && keystorePasswordEnv && keyAliasEnv && keyPasswordEnv && file(keystoreFileEnv).exists()) {
+                storeFile = file(keystoreFileEnv)
+                storePassword = keystorePasswordEnv
+                keyAlias = keyAliasEnv
+                keyPassword = keyPasswordEnv
+            } else if (propFile.exists()) {
+                signingProps.load(new FileInputStream(propFile))
+                def storeFilePath = signingProps['storeFile']
+                if (storeFilePath) {
+                    def kFile = file(storeFilePath)
+                    if (!kFile.exists()) {
+                        kFile = rootProject.file(storeFilePath)
+                    }
+                    if (kFile.exists()) {
+                        storeFile = kFile
+                        storePassword = signingProps['storePassword']
+                        keyAlias = signingProps['keyAlias']
+                        keyPassword = signingProps['keyPassword']
+                    }
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (signingConfigs.config.storeFile != null) {
+                signingConfig signingConfigs.config
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+        release {
+            if (signingConfigs.config.storeFile != null) {
+                signingConfig signingConfigs.config
+            } else {
+                signingConfig signingConfigs.debug
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            def version = variant.versionName
+            def buildType = variant.buildType.name
+            def name = "OrionWeb"
+            if (buildType == "debug") {
+                name += "-debug"
+            }
+            outputFileName = "${name}-v${version}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs/v4', include: ['*.jar', '*.aar'])
+
+    // Firme delle classi nascoste di Android per la sonda dei tocchi (solo per compilare, non vanno nell'APK)
+    compileOnly project(':hiddenstubs')
+
+    // Il protocollo di Android Auto lato telefono (modalità diretta): copiato da AARE, vedi aap/NOTICE.md
+    implementation project(':aap')
+
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.media
+    implementation libs.material
+
+    // Compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.ui.tooling.preview
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.material.icons.extended
+    implementation libs.androidx.activity.compose
+    implementation libs.androidx.lifecycle.viewmodel.compose
+    implementation libs.androidx.lifecycle.runtime.compose
+
+    implementation libs.coil.compose
+    implementation libs.androidx.webkit
+    implementation libs.zxing.core
+    implementation libs.play.services.location
+    implementation libs.androidx.car.app
+    implementation libs.androidx.car.app.projected
+
+    implementation libs.kotlin.stdlib
+    implementation libs.shizuku.api
+    implementation libs.shizuku.provider
+
+    // Test sulla JVM (frasi dei comandi vocali)
+    testImplementation libs.junit
+}

@@ -1,0 +1,352 @@
+/*
+ * TV di CarWeb Media: stessa grafica di player.css (colori, barra, comandi); qui solo liste, gruppi, ricerca e la lista
+ * dei canali, che disegna solo le righe visibili (le liste arrivano a decine di migliaia di canali).
+ */
+
+.stage video {
+    display: block;
+}
+
+body.has-video .art {
+    display: none;
+}
+
+/*
+ * Cambio canale a schermo intero: in alto, a tutta larghezza (la barra dello zoom è in basso; negli angoli ci sono i tasti di
+ * Android Auto e il menu della Main), solo a schermo intero e finché la barra è in vista (video-zoom.js: bar-shown). Una fila
+ * di canali con quello in onda al centro, e ai lati i tasti che cambiano di uno e di una pagina.
+ */
+.zap {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 8px;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 28px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #fff;
+}
+
+/* Nella Wide l'angolo in alto a destra è del tasto che Android Auto vuole per forza: la fila si ferma prima (player.css) */
+.in-wide .zap {
+    padding-inline-end: calc(4px + var(--host-end, 96px));
+}
+
+.stage:fullscreen.bar-shown .zap {
+    display: flex;
+}
+
+.zap .zoom-button {
+    flex: none;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 24px;
+}
+
+[dir="rtl"] .zap .zoom-button svg {
+    transform: scaleX(-1);
+}
+
+.zap-middle {
+    flex: 1;
+    min-width: 0;
+}
+
+/* La fila: tante schede quante ne stanno (tv.js), uguali, con quella in onda in evidenza */
+.zap-strip {
+    display: flex;
+    gap: 6px;
+}
+
+.zap-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 64px;
+    padding: 6px 8px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.zap-chip:active {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.zap-chip.current {
+    background: rgba(255, 255, 255, 0.26);
+    border-color: #fff;
+}
+
+.zap-chip img {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+.zap-chip img[hidden] {
+    display: none;
+}
+
+.zap-chip .zap-name {
+    max-width: 100%;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+
+/* Caricamento o canale non disponibile: a schermo intero il messaggio della pagina non si vede */
+.zap-status {
+    margin-top: 2px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.zap-status.zap-on-air {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.zap-status:empty {
+    display: none;
+}
+
+/* Schermo stretto (il telefono in verticale): niente scorrimento a pagine, tre canali e basta */
+@media (max-width: 520px) {
+    .zap-pager {
+        display: none;
+    }
+}
+
+.source {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 24px;
+    background: var(--soft);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+}
+
+.control.toggle.active {
+    color: var(--accent);
+}
+
+.tv-list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tv-tools {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* La ricerca e, accanto, il tasto dei preferiti (TV, Radio, Podcast): sempre in vista, anche con tante categorie */
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-row .search {
+    flex: 1;
+    min-width: 0;
+}
+
+.favorites-toggle {
+    background: var(--panel);
+}
+
+/* .icon-button ha display: flex, che batterebbe l'attributo hidden (Podcast lo nasconde dentro un podcast aperto) */
+.favorites-toggle[hidden] {
+    display: none;
+}
+
+.favorites-toggle.active {
+    background: var(--soft);
+    color: var(--accent);
+}
+
+.groups {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.groups[hidden] {
+    display: none;
+}
+
+.group {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    background: var(--panel);
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.group.active {
+    background: var(--soft);
+    color: var(--accent);
+}
+
+.channels {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.channels-space {
+    position: relative;
+    width: 100%;
+}
+
+.channel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+    border-left: 4px solid transparent;
+}
+
+.channel:active {
+    background: var(--pressed);
+}
+
+.channel.current {
+    border-left-color: var(--accent);
+    background: var(--current);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.channel img {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.channel .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.channel .star {
+    flex: none;
+    color: var(--accent);
+}
+
+.empty {
+    padding: 24px 16px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Guida TV: programma in onda e successivo, sotto il nome del canale e nelle schede a schermo intero */
+.guide-now,
+.guide-next {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.guide-now {
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.guide-next {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.guide-now:empty,
+.guide-next:empty {
+    display: none;
+}
+
+/* Guida TV: le scritte più lunghe del loro spazio scorrono (tv.js, ticker) */
+.guide-now,
+.guide-next,
+.zap-status {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scrolls {
+    text-overflow: clip;
+}
+
+.scrolls > span {
+    display: inline-block;
+    animation: tv-ticker var(--ticker-time) linear infinite alternate;
+}
+
+@keyframes tv-ticker {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--ticker-shift)); }
+}
+
+.zap-chip.has-now {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    gap: 1px;
+}
+
+.zap-chip.has-now .zap-name {
+    -webkit-line-clamp: 1;
+}
+
+.zap-chip .zap-now {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.78);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

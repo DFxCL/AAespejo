@@ -1,0 +1,477 @@
+/* Telefono e messaggi: pagina dell'app (stessa base delle altre pagine di CarWeb) */
+
+body.phone-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.phone-tabs {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+}
+
+.phone-page .bar {
+    padding-block: 4px;
+}
+
+.phone-tab {
+    flex: 1;
+    min-height: 34px;
+    font-size: 15px;
+    border-radius: 17px;
+    background: var(--panel);
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.phone-tab.active {
+    background: var(--soft);
+    color: var(--accent);
+}
+
+.phone-tab[hidden] {
+    display: none;
+}
+
+/* Nella Wide l'angolo in alto a destra è del tasto di Android Auto */
+.in-wide .bar {
+    padding-inline-end: var(--host-end, 96px);
+}
+
+.phone-notice {
+    margin: 12px 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--raised);
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.phone-notice[hidden] {
+    display: none;
+}
+
+.conversations,
+.bubbles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.conversations li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.conversations li:active {
+    background: var(--pressed);
+}
+
+.conv-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.conv-title {
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conv-app,
+.conv-time {
+    color: var(--muted);
+    font-size: 14px;
+    flex: none;
+}
+
+.conv-preview {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#threadView {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#threadView[hidden],
+#listView[hidden] {
+    display: none;
+}
+
+.thread-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.thread-title {
+    flex: 1;
+    font-weight: 700;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bubbles {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 10px 12px;
+}
+
+.bubbles li {
+    max-width: 82%;
+    margin: 6px 0;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--panel);
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.bubble-from {
+    display: block;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+}
+
+.composer .text-button {
+    min-height: 48px;
+}
+
+.composer[hidden] {
+    display: none;
+}
+
+#dictateButton.listening {
+    background: var(--soft);
+    color: var(--accent);
+}
+
+.icon-button[hidden] {
+    display: none;
+}
+
+/* --- Chiamate --- */
+
+.call-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 12px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--soft);
+}
+
+.call-card[hidden] {
+    display: none;
+}
+
+.call-who {
+    flex: 1;
+    min-width: 0;
+}
+
+.call-state {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.call-name {
+    font-size: 20px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.call-btn {
+    min-width: 96px;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 26px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.call-btn.answer {
+    background: #2e7d32;
+}
+
+.call-btn.hangup {
+    background: #c62828;
+}
+
+.call-btn[hidden] {
+    display: none;
+}
+
+#callsView[hidden] {
+    display: none;
+}
+
+.section-title {
+    padding: 10px 16px 4px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.conv-time.missed {
+    color: #ef4444;
+}
+
+/* --- Tastiera numerica --- */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 4px 12px 10px;
+}
+
+.key {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    min-height: 52px;
+    border-radius: 14px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+}
+
+.key small {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.key:active {
+    background: var(--pressed);
+}
+
+.key.erase {
+    color: var(--muted);
+}
+
+/* --- Chiamate su schermo largo (autoradio): a sinistra il telefono, a destra contatti e recenti --- */
+
+@media (min-width: 720px) and (orientation: landscape) {
+    #callsView:not([hidden]) {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .calls-left {
+        flex: 0 0 46%;
+        min-width: 0;
+    }
+
+    .calls-right {
+        flex: 1;
+        min-width: 0;
+        max-height: calc(100vh - 150px);
+        overflow-y: auto;
+    }
+
+    .keypad {
+        gap: 6px;
+        padding-bottom: 6px;
+    }
+
+    .key {
+        min-height: 44px;
+        font-size: 20px;
+    }
+}
+
+/* --- Foto dei contatti, stella e preferiti --- */
+
+.avatar {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.conversations li.entry {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 6px 12px;
+    min-height: 56px;
+}
+
+li.entry .conv-top {
+    flex: 1;
+    min-width: 0;
+}
+
+.star {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 24px;
+    color: var(--muted);
+}
+
+.star.on {
+    color: #f9a825;
+}
+
+.fav-title[hidden],
+#favTitle[hidden] {
+    display: none;
+}
+
+.fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 6px;
+    padding: 4px 12px 12px;
+    justify-items: center;
+}
+
+/* Solo la foto (il nome è nella descrizione): ne stanno di più */
+.fav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+}
+
+.fav .avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+}
+
+.fav-name {
+    display: none;
+}
+
+/* Su schermo largo la metà destra arriva fino in fondo e scorre da sola */
+@media (min-width: 720px) and (orientation: landscape) {
+    /* Solo con le chiamate aperte: le conversazioni scorrono come la pagina */
+    body.phone-page:has(#callsView:not([hidden])) {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    #callsView:not([hidden]) {
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+    }
+
+    .calls-left,
+    .calls-right {
+        min-height: 0;
+        overflow-y: auto;
+        max-height: none;
+    }
+}
+
+.voice-bar {
+    display: block;
+    width: calc(100% - 24px);
+    margin: 8px 12px;
+    min-height: 52px;
+    border-radius: 26px;
+    background: var(--soft);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.voice-bar[hidden] {
+    display: none;
+}
+
+/* Barra più bassa anche nell'intestazione della conversazione */
+.phone-page .icon-button {
+    width: 40px;
+    height: 40px;
+}
+
+/* Il tasto per ascoltare un messaggio vocale, dentro la bolla */
+.bubble-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    margin-left: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-text, #fff);
+    font-size: 18px;
+    font-weight: 700;
+    vertical-align: middle;
+}
