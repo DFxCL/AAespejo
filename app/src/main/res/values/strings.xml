@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AA Mirror</string>
+    <string name="a11y_label">AA Mirror (toques desde el auto)</string>
+    <string name="a11y_desc">Permite que los toques y gestos hechos en la pantalla del auto se reproduzcan en el teléfono. No lee ni guarda el contenido de la pantalla.</string>
+</resources>
