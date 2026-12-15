@@ -910,3 +910,13 @@ body {
         min-width: 52px;
     }
 }
+
+/* Créditos */
+.footer-credits {
+    padding: 8px 0 8px;
+    color: color-mix(in srgb, var(--text) 65%, transparent);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+}

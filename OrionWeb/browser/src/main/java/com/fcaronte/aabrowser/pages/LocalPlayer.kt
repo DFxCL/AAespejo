@@ -382,6 +382,17 @@ object LocalPlayer {
      * Nella Wide "automatico" segue il giorno/notte dell'auto (configurazione del CarContext).
      */
     // Anche la pagina delle impostazioni la riceve di nuovo a ogni cambio di tema, senza ricaricarsi (SettingsApi)
+    // OrionWeb: monocromático "liquid glass": paneles translúcidos blancos sobre negro, bordes finos, desenfoque en barras y hojas
+    private const val GLASS_VARIABLES = "--panel:rgba(255,255,255,.07);--soft:rgba(255,255,255,.10);--raised:rgba(255,255,255,.12);" +
+        "--pressed:rgba(255,255,255,.18);--current:rgba(255,255,255,.10);--line:rgba(255,255,255,.16);" +
+        "--secondary-container:rgba(255,255,255,.12);--primary-container:rgba(255,255,255,.16);--accent:#ffffff;--on-accent:#000000;"
+    private const val GLASS_CSS = "html,body{background:radial-gradient(120% 80% at 15% 0%,#2b2b2b 0%,#0d0d0d 55%,#000 100%) fixed!important}" +
+        ".card,.sheet,.sheet-card,.modal-card,.notice{background:rgba(255,255,255,.07)!important;" +
+        "border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}" +
+        ".bar,.sheet,.modal-card,.notice{-webkit-backdrop-filter:blur(22px) saturate(130%);backdrop-filter:blur(22px) saturate(130%)}" +
+        ".bar{background:rgba(18,18,18,.55)!important;border-bottom:1px solid rgba(255,255,255,.12)}" +
+        ".modal{background:rgba(0,0,0,.55)!important}"
+
     internal fun themeCss(context: Context): String {
         val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
@@ -416,7 +427,7 @@ object LocalPlayer {
         val variables = colors.entries.joinToString("") { (name, color) ->
             "--$name:" + String.format(Locale.ROOT, "#%06X", color.toArgb() and 0xFFFFFF) + ";"
         }
-        return ":root{color-scheme:" + (if (light) "only light" else "dark") + ";" + variables + "}"
+        return ":root{color-scheme:" + (if (light) "only light" else "dark") + ";" + variables + GLASS_VARIABLES + "}" + GLASS_CSS
     }
 
     private fun saverPage(context: Context, url: Uri): WebResourceResponse {

@@ -998,48 +998,9 @@
         return button;
     }
 
-    function footerNode(footer) {
-        const node = element('div', 'footer-row');
-        const left = element('div', 'footer-side');
-        // Tocco = la pagina del progetto; pressione lunga = il log dell'app da condividere (solo dal telefono: dall'auto la
-        // scelta dell'app si aprirebbe sul telefono, fuori vista)
-        const github = logoButton(GITHUB_MARK, '0 0 16 16', footer.githubLabel, null, 'github');
-        let timer = 0;
-        let held = false;
-        github.addEventListener('pointerdown', () => {
-            held = false;
-            timer = setTimeout(() => {
-                held = true;
-                if (phone) native('share_logs'); else notice(S.logsPhoneOnly);
-            }, 700);
-        });
-        ['pointerup', 'pointerleave', 'pointercancel'].forEach((name) => github.addEventListener(name, () => clearTimeout(timer)));
-        github.addEventListener('click', () => {
-            if (!held) openLink('github');
-        });
-        left.appendChild(github);
-        left.appendChild(element('div', 'footer-caption', footer.github));
-        node.appendChild(left);
-
-        const right = element('div', 'footer-donate');
-        right.appendChild(element('div', 'footer-text', footer.donation));
-        const logos = element('div', 'footer-logos');
-        [['paypal', footer.paypal], ['coffee', footer.coffee]].forEach(([id, label]) => {
-            const cell = element('div', 'footer-side');
-            const logo = element('button', 'logo ' + id);
-            logo.setAttribute('aria-label', label);
-            const image = element('img');
-            image.src = id === 'paypal' ? '/settings-paypal.svg' : '/settings-coffee.svg';
-            image.alt = '';
-            logo.appendChild(image);
-            logo.addEventListener('click', () => openLink(id));
-            cell.appendChild(logo);
-            cell.appendChild(element('div', 'footer-caption', label));
-            logos.appendChild(cell);
-        });
-        right.appendChild(logos);
-        node.appendChild(right);
-        return node;
+    // OrionWeb: solo créditos (sin GitHub ni donaciones)
+    function footerNode() {
+        return element('div', 'footer-credits', 'By: DFx & Claude');
     }
 
     function openLink(id) {

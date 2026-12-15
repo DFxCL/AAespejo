@@ -16,6 +16,46 @@ import com.fcaronte.aabrowser.settings.AppSettings
 import com.fcaronte.aabrowser.settings.ThemeMode
 
 // Palette AMOLED True Black (Nero assoluto e grigi profondissimi)
+// OrionWeb: una sola paleta monocromática (negro, grises y blanco), sin colores dinámicos ni claro/oscuro
+private val MonochromeGlassScheme = darkColorScheme(
+    primary = Color(0xFFFFFFFF),
+    onPrimary = Color(0xFF000000),
+    primaryContainer = Color(0xFF2E2E2E),
+    onPrimaryContainer = Color(0xFFFFFFFF),
+    inversePrimary = Color(0xFF3A3A3A),
+    secondary = Color(0xFFD6D6D6),
+    onSecondary = Color(0xFF000000),
+    secondaryContainer = Color(0xFF262626),
+    onSecondaryContainer = Color(0xFFF2F2F2),
+    tertiary = Color(0xFFBDBDBD),
+    onTertiary = Color(0xFF000000),
+    tertiaryContainer = Color(0xFF303030),
+    onTertiaryContainer = Color(0xFFF2F2F2),
+    background = Color(0xFF000000),
+    onBackground = Color(0xFFFFFFFF),
+    surface = Color(0xFF0B0B0B),
+    onSurface = Color(0xFFFFFFFF),
+    surfaceVariant = Color(0xFF2A2A2A),
+    onSurfaceVariant = Color(0xFFCFCFCF),
+    surfaceTint = Color(0xFFFFFFFF),
+    inverseSurface = Color(0xFFE6E6E6),
+    inverseOnSurface = Color(0xFF1A1A1A),
+    error = Color(0xFFE0E0E0),
+    onError = Color(0xFF000000),
+    errorContainer = Color(0xFF3A3A3A),
+    onErrorContainer = Color(0xFFFFFFFF),
+    outline = Color(0xFF8A8A8A),
+    outlineVariant = Color(0xFF3F3F3F),
+    scrim = Color(0xFF000000),
+    surfaceBright = Color(0xFF2E2E2E),
+    surfaceDim = Color(0xFF000000),
+    surfaceContainerLowest = Color(0xFF000000),
+    surfaceContainerLow = Color(0xFF0F0F0F),
+    surfaceContainer = Color(0xFF161616),
+    surfaceContainerHigh = Color(0xFF1F1F1F),
+    surfaceContainerHighest = Color(0xFF2A2A2A),
+)
+
 private val AmoledColorScheme = darkColorScheme(
     primary = Color(0xFFD0BCFF),
     secondary = Color(0xFFCCC2DC),
@@ -99,6 +139,8 @@ fun appColorScheme(
     themeMode: ThemeMode = AppSettings.themeMode.value,
     dynamicColorEnabled: Boolean = AppSettings.dynamicColor.value,
 ): ColorScheme {
+    // OrionWeb: siempre la paleta monocromática
+    if (true) return MonochromeGlassScheme
     val supportsDynamic = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     return if (!forceTheme) {

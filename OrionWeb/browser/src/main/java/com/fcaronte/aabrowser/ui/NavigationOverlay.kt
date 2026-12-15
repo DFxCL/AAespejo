@@ -331,7 +331,7 @@ fun NavigationOverlay(
                                     onInteraction()
                                     item.onClick()
                                 },
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.82f),
                                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
                                 shape = CircleShape,
                                 modifier = Modifier
