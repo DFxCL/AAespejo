@@ -19,6 +19,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.view.Surface
+import android.widget.Toast
 
 class SurfaceInfo(val surface: Surface, val width: Int, val height: Int, val dpi: Int)
 
@@ -64,6 +65,7 @@ class CaptureService : Service() {
     private var projection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
     private var wakeLock: PowerManager.WakeLock? = null
+    private var panelOff = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -105,12 +107,28 @@ class CaptureService : Service() {
         instance = this
 
         keepScreenOn()
-        if (getSharedPreferences("settings", MODE_PRIVATE).getBoolean("dim", true)) {
-            ScreenDimmer.enable(this)
-        }
+        applyScreenOffMode()
 
         applySurface()
         return START_NOT_STICKY
+    }
+
+    /** Apaga el panel de verdad con Shizuku; si no se puede, baja el brillo al mínimo. */
+    private fun applyScreenOffMode() {
+        val prefs = getSharedPreferences("settings", MODE_PRIVATE)
+        if (prefs.getBoolean("panel_off", false) && ShizukuController.hasPermission()) {
+            ShizukuController.whenReady(this) { s ->
+                val result = try { s.setPanelPower(false) } catch (t: Throwable) { "error: ${t.message}" }
+                if (result == "ok") {
+                    panelOff = true
+                } else {
+                    Toast.makeText(this, "No se pudo apagar el panel ($result). Uso brillo mínimo.", Toast.LENGTH_LONG).show()
+                    if (prefs.getBoolean("dim", true)) ScreenDimmer.enable(this)
+                }
+            }
+        } else if (prefs.getBoolean("dim", true)) {
+            ScreenDimmer.enable(this)
+        }
     }
 
     private fun startAsForeground() {
@@ -175,6 +193,11 @@ class CaptureService : Service() {
         projection = null
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
+        if (panelOff) {
+            runCatching { ShizukuController.service?.setPanelPower(true) }
+            panelOff = false
+        }
+        ShizukuController.unbind(this)
         ScreenDimmer.restore(this)
         super.onDestroy()
     }

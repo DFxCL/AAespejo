@@ -14,6 +14,8 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
+import rikka.shizuku.Shizuku
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
@@ -91,6 +93,32 @@ class MainActivity : ComponentActivity() {
             setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean("dim", checked).apply() }
         })
 
+        root.addView(label("Shizuku (opcional)"))
+        root.addView(button("Conceder permiso de Shizuku a AA Mirror") {
+            if (!ShizukuController.isRunning()) {
+                Toast.makeText(this, "Abre Shizuku e inícialo primero", Toast.LENGTH_LONG).show()
+            } else {
+                ShizukuController.requestPermission()
+            }
+        })
+        root.addView(button("Autoconceder permisos con Shizuku") {
+            if (!ShizukuController.hasPermission()) {
+                Toast.makeText(this, "Falta el permiso de Shizuku", Toast.LENGTH_LONG).show()
+            } else {
+                ShizukuController.grantPermissions(this) { summary ->
+                    runOnUiThread {
+                        Toast.makeText(this, summary, Toast.LENGTH_LONG).show()
+                        refresh()
+                    }
+                }
+            }
+        })
+        root.addView(Switch(this).apply {
+            text = "Apagar el panel de verdad (Shizuku)"
+            isChecked = prefs.getBoolean("panel_off", false)
+            setOnCheckedChangeListener { _, checked -> prefs.edit().putBoolean("panel_off", checked).apply() }
+        })
+
         root.addView(label("2. Captura"))
         root.addView(button("Iniciar captura") {
             val mpm = getSystemService(MediaProjectionManager::class.java)
@@ -104,6 +132,22 @@ class MainActivity : ComponentActivity() {
         root.addView(label("3. Conecta el teléfono al auto y abre \"AA Mirror\" en el menú de apps de Android Auto."))
 
         setContentView(ScrollView(this).apply { addView(root) })
+    }
+
+    private val permissionListener =
+        Shizuku.OnRequestPermissionResultListener { _, _ -> runOnUiThread { refresh() } }
+    private val binderListener = Shizuku.OnBinderReceivedListener { runOnUiThread { refresh() } }
+
+    override fun onStart() {
+        super.onStart()
+        Shizuku.addRequestPermissionResultListener(permissionListener)
+        Shizuku.addBinderReceivedListenerSticky(binderListener)
+    }
+
+    override fun onStop() {
+        Shizuku.removeRequestPermissionResultListener(permissionListener)
+        Shizuku.removeBinderReceivedListener(binderListener)
+        super.onStop()
     }
 
     override fun onResume() {
@@ -122,6 +166,8 @@ class MainActivity : ComponentActivity() {
             ${mark(a11y)} Accesibilidad (toques)
             ${mark(write)} Ajustes del sistema (brillo)
             ${mark(notif)} Notificaciones
+            ${mark(ShizukuController.isRunning())} Shizuku en marcha
+            ${mark(ShizukuController.hasPermission())} Permiso de Shizuku
             ${mark(running)} Captura ${if (running) "activa" else "detenida"}
         """.trimIndent()
     }

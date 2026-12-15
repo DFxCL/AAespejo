@@ -6,7 +6,7 @@ App para Android que duplica la pantalla del teléfono en Android Auto, con bril
 
 ## Compilar
 
-1. Abre la carpeta `AAMirror` en Android Studio (Koala o más nuevo). Descargará Gradle y las dependencias.
+1. Abre esta carpeta en Android Studio (Koala o más nuevo). Descargará Gradle y las dependencias.
 2. `Build > Build Bundle(s) / APK(s) > Build APK(s)`.
 3. El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
 
@@ -31,7 +31,16 @@ No encontré documentación fiable de "AAEnable" como herramienta. Si su método
 
 Si el panel se apaga de verdad, la captura se congela en negro. Por eso la app mantiene el teléfono **encendido con el brillo al mínimo** (wake lock + brillo 1). En pantallas OLED casi no consume. El brillo original se restaura al detener.
 
-Para apagar el panel de verdad haría falta crear una pantalla virtual y lanzar apps en ella, lo que requiere Shizuku/ADB.
+## Apagar el panel de verdad con Shizuku (opcional)
+
+Con [Shizuku](https://shizuku.rikka.app/) en marcha, AA Mirror puede apagar el panel físico igual que `scrcpy --turn-screen-off` (`SurfaceControl.setDisplayPowerMode`). El teléfono sigue "encendido" para el sistema, así que las apps y la captura continúan.
+
+1. Instala Shizuku e inícialo (depuración inalámbrica, sin root). Hay que repetirlo tras reiniciar el teléfono.
+2. En AA Mirror: **Conceder permiso de Shizuku** y activa **Apagar el panel de verdad**.
+3. Opcional: **Autoconceder permisos con Shizuku** activa por ti accesibilidad, modificar ajustes y notificaciones.
+4. Inicia la captura. Si el panel no se puede apagar, vuelve al brillo mínimo y lo avisa.
+
+Es la parte menos probada: usa APIs ocultas de Android que cambian entre versiones. Si no apaga, dime tu versión de Android y el mensaje de error que muestra.
 
 ## Límites a tener en cuenta
 
