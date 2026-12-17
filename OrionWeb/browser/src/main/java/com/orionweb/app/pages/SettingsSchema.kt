@@ -1079,6 +1079,17 @@ internal object SettingsSchema {
     private fun more(debug: Boolean) = Section(
         "more", R.string.settings_title,
         buildList {
+            add(
+                Card(
+                    listOf(
+                        Buttons(
+                            label = R.string.update_menu_label, desc = R.string.update_menu_desc,
+                            buttons = listOf(Btn(R.string.update_menu_button, link = "update"))
+                        )
+                    ),
+                    showIf = listOf(on("update_available"))
+                )
+            )
             add(Card(listOf(Switch("check_updates", R.string.check_updates_label, R.string.check_updates_desc))))
             if (debug) {
                 add(Card(listOf(Switch("debug_update_test", R.string.debug_update_test_label, R.string.debug_update_test_desc))))

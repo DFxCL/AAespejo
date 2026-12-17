@@ -175,6 +175,9 @@
     <string name="update_unreadable">无法读取已下载的更新：请重试，或从发布页面下载</string>
     <string name="update_ready_title">OrionWeb 更新已就绪</string>
     <string name="update_ready_text">点按即可安装</string>
+    <string name="update_menu_label">有新版本可用</string>
+    <string name="update_menu_desc">点按“下载”打开新 APK 的页面</string>
+    <string name="update_menu_button">下载</string>
 
     <string name="refresh_cache">刷新缓存大小</string>
 

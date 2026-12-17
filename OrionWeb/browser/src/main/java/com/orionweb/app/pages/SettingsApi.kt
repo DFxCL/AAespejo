@@ -137,6 +137,7 @@ object SettingsApi {
     /** Gli indirizzi che le Impostazioni aprono (telefono) o mostrano come codice QR (auto): per id, mai un indirizzo dalla pagina. */
     fun linkUrl(context: Context, id: String): String? = when (id) {
         "github" -> GitHubRepo.pageUrl()
+        "update" -> com.orionweb.app.update.UpdateManager.lastInfo?.downloadUrl?.takeIf { it.isNotBlank() } ?: GitHubRepo.releasesPageUrl()
         else -> null
     }
 
@@ -846,6 +847,7 @@ object SettingsApi {
         "tab_bar_has_choice" to { _, _ -> flagText(AppSettings.tabBarActions.value.size > 1) },
         "message_apps_count" to { c, _ -> if (AppSettings.phoneAvailable()) MessageApps.shown(c).count { it.on }.toString() else "0" },
         "sidebar_actions_count" to { _, _ -> AppSettings.sidebarActions.value.size.toString() },
+        "update_available" to { _, _ -> flagText(com.orionweb.app.update.UpdateManager.lastInfo?.isAvailable == true) },
         "has_whats_new" to { _, app -> flagText(WhatsNew.latest(app) != null) },
         "split_start_has_options" to { c, _ -> flagText(AutoOpenFavorite.splitOptions(c).isNotEmpty()) },
         "phone_available" to { _, _ -> flagText(AppSettings.phoneAvailable()) },

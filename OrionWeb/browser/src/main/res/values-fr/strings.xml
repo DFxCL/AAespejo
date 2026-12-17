@@ -175,6 +175,9 @@
     <string name="update_unreadable">Impossible de lire la mise à jour téléchargée : réessayez ou téléchargez-la depuis la page des versions</string>
     <string name="update_ready_title">Mise à jour de OrionWeb prête</string>
     <string name="update_ready_text">Touchez pour l\'installer</string>
+    <string name="update_menu_label">Nouvelle mise à jour disponible</string>
+    <string name="update_menu_desc">Touchez Télécharger pour ouvrir la page du nouvel APK</string>
+    <string name="update_menu_button">Télécharger</string>
 
     <string name="refresh_cache">Actualiser la taille du cache</string>
 

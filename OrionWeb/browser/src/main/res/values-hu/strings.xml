@@ -175,6 +175,9 @@
     <string name="update_unreadable">A letöltött frissítés nem olvasható: próbáld újra, vagy töltsd le a kiadások oldaláról</string>
     <string name="update_ready_title">A OrionWeb frissítése kész</string>
     <string name="update_ready_text">Érintsd meg a telepítéshez</string>
+    <string name="update_menu_label">Új frissítés érhető el</string>
+    <string name="update_menu_desc">Koppintson a Letöltésre az új APK oldalának megnyitásához</string>
+    <string name="update_menu_button">Letöltés</string>
 
     <string name="refresh_cache">Gyorsítótár méretének frissítése</string>
 

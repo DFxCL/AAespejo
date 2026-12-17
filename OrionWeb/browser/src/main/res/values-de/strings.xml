@@ -175,6 +175,9 @@
     <string name="update_unreadable">Das heruntergeladene Update konnte nicht gelesen werden: Versuche es erneut oder lade es von der Release-Seite herunter</string>
     <string name="update_ready_title">OrionWeb-Update bereit</string>
     <string name="update_ready_text">Zum Installieren tippen</string>
+    <string name="update_menu_label">Neues Update verfügbar</string>
+    <string name="update_menu_desc">Auf Herunterladen tippen, um die Seite mit der neuen APK zu öffnen</string>
+    <string name="update_menu_button">Herunterladen</string>
 
     <string name="refresh_cache">Cache-Größe aktualisieren</string>
 

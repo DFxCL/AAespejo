@@ -189,73 +189,23 @@ object UpdateManager {
         }
     }
 
-    /** true = download avviato (la Wide lo dice sullo schermo dell'auto: i Toast si vedono solo sul telefono). */
+    /** true = se abrió la descarga de la release (el APK, o la página de releases) en el navegador del teléfono. */
     fun startDownload(context: Context, info: UpdateInfo): Boolean {
-        if (info.downloadUrl.isBlank()) {
-            AppLog.e(TAG, "Cannot start download: downloadUrl is blank")
-            return false
-        }
-        // Si scaricano solo le release ufficiali (con il nome vecchio o quello nuovo del repository): el instalador installa senza chiedere
-        if (!GitHubRepo.isOfficialReleaseUrl(info.downloadUrl)) {
-            AppLog.w(TAG, "Refusing download outside the official releases")
+        val url = info.downloadUrl
+        if (url != GitHubRepo.releasesPageUrl() && !GitHubRepo.isOfficialReleaseUrl(url)) {
+            AppLog.w(TAG, "Refusing to open an address outside the official releases")
             Toast.makeText(context, context.getString(R.string.update_download_failed), Toast.LENGTH_SHORT).show()
             return false
         }
-
-        try {
-            val downloadManager =
-                context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-
-            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-            // 1. Rimuovi i download precedenti da DownloadManager (e i loro file)
-            listOf(KEY_PENDING_DOWNLOAD_ID, KEY_LAST_DOWNLOAD_ID).map { prefs.getLong(it, -1L) }.filter { it != -1L }.forEach { oldId ->
-                try {
-                    downloadManager.remove(oldId)
-                } catch (e: Exception) {
-                    AppLog.w(TAG, "Impossibile rimuovere vecchio download ID $oldId: ${e.message}")
-                }
-            }
-
-            // 2. Mantiene il nome file originale dall'URL di GitHub (es. CarWeb-v2.5.apk), nella cartella dell'app. Nei
-            // Download pubblici l'app non può leggere né cancellare i file che non ha creato lei (sul telefono "Permission
-            // denied" su un APK copiato lì): con un file rimasto con quel nome, quello nuovo ne prende un altro e il
-            // controllo guardava il vecchio, dicendo che l'aggiornamento non era valido
-            val fileName = getApkFileName(info.downloadUrl, info.latestVersion)
-            val downloadsDir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-            downloadsDir?.listFiles { file -> file.name.endsWith(".apk") }?.forEach { it.delete() }
-
-            val request = DownloadManager.Request(info.downloadUrl.toUri()).apply {
-                setTitle(fileName)
-                setDescription(context.getString(R.string.downloading_update))
-                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName)
-                setMimeType("application/vnd.android.package-archive")
-            }
-
-            val downloadId = downloadManager.enqueue(request)
-
-            prefs.edit()
-                .putLong(KEY_PENDING_DOWNLOAD_ID, downloadId)
-                .remove(KEY_PENDING_APK_PATH)
-                .apply()
-
-            Toast.makeText(
-                context,
-                context.getString(R.string.update_download_started),
-                Toast.LENGTH_SHORT
-            ).show()
-
-            AppLog.d(TAG, "Enqueued download ID: $downloadId for file $fileName")
-            return true
+        return try {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+            true
         } catch (e: Exception) {
-            AppLog.e(TAG, "Failed to start download: ${e.message}", e)
-            Toast.makeText(
-                context,
-                context.getString(R.string.update_download_failed),
-                Toast.LENGTH_SHORT
-            ).show()
-            return false
+            AppLog.e(TAG, "Failed to open the download: ${e.message}", e)
+            Toast.makeText(context, context.getString(R.string.update_download_failed), Toast.LENGTH_SHORT).show()
+            false
         }
     }
 

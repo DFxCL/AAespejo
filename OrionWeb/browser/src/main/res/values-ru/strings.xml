@@ -175,6 +175,9 @@
     <string name="update_unreadable">Не удалось прочитать загруженное обновление: повторите попытку или скачайте его со страницы релизов</string>
     <string name="update_ready_title">Обновление OrionWeb готово</string>
     <string name="update_ready_text">Нажмите, чтобы установить</string>
+    <string name="update_menu_label">Доступно новое обновление</string>
+    <string name="update_menu_desc">Нажмите «Скачать», чтобы открыть страницу с новым APK</string>
+    <string name="update_menu_button">Скачать</string>
 
     <string name="refresh_cache">Обновить размер кэша</string>
 

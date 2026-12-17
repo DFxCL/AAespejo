@@ -175,6 +175,9 @@
     <string name="update_unreadable">डाउनलोड किया गया अपडेट पढ़ा नहीं जा सका: फिर से कोशिश करें या इसे रिलीज़ पेज से डाउनलोड करें</string>
     <string name="update_ready_title">OrionWeb अपडेट तैयार है</string>
     <string name="update_ready_text">इंस्टॉल करने के लिए छुएं</string>
+    <string name="update_menu_label">नया अपडेट उपलब्ध है</string>
+    <string name="update_menu_desc">नया APK वाला पेज खोलने के लिए डाउनलोड दबाएं</string>
+    <string name="update_menu_button">डाउनलोड</string>
 
     <string name="refresh_cache">कैश आकार ताज़ा करें</string>
 

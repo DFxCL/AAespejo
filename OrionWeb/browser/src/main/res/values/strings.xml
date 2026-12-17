@@ -176,6 +176,9 @@
     <string name="update_unreadable">Could not read the downloaded update: try again, or download it from the releases page</string>
     <string name="update_ready_title">OrionWeb update ready</string>
     <string name="update_ready_text">Tap to install it</string>
+    <string name="update_menu_label">New update available</string>
+    <string name="update_menu_desc">Tap Download to open the page with the new APK</string>
+    <string name="update_menu_button">Download</string>
     <string name="debug_update_test_label" translatable="false">Update test (debug build)</string>
     <string name="debug_update_test_desc" translatable="false">Pretend version 2.3 is installed: the update banner, the notification and the download of the latest GitHub release appear, and even an older release is handed to the installer.</string>
 
