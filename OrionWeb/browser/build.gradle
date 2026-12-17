@@ -4,16 +4,18 @@ plugins {
 }
 
 android {
-    namespace "com.fcaronte.aabrowser"
+    namespace "com.orionweb.app"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId "com.fcaronte.aabrowser"
+        applicationId "com.orionweb.app"
         // Android 8.1 (API 27) per gli stereo Android: in prova, senza adattare l'app apposta per loro
         minSdk 27
         targetSdk 37
-        versionCode 25
-        versionName "3.2.1"
+        // El número de build lo pone GitHub Actions (-PbuildNumber=N); en local es 1
+        def buildNumber = (project.findProperty("buildNumber") ?: "1").toInteger()
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
     }
 
     compileOptions {

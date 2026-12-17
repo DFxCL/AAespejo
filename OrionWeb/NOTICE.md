@@ -1,10 +1,10 @@
-# CarWeb: avvisi sul codice e sulle licenze di terzi
+# OrionWeb: avvisi sul codice e sulle licenze di terzi
 
-CarWeb è distribuito con la GPL-3.0-or-later (vedi `LICENSE`). Contiene codice e definizioni di altri progetti, con le loro licenze:
+OrionWeb è distribuito con la GPL-3.0-or-later (vedi `LICENSE`). Contiene codice e definizioni di altri progetti, con le loro licenze:
 
 - **AARE** (https://github.com/prototux/AARE, GPL-3.0-or-later): il modulo `aap/` (copiato al commit
   `04030d190b28b90d130eeb1f62296289e3654ca1`, vedi `aap/NOTICE.md`) e i file in
-  `browser/src/main/java/com/fcaronte/aabrowser/direct/` che lo dichiarano nel commento in testa (collegamento wireless, trasporto
+  `browser/src/main/java/com/orionweb/app/direct/` che lo dichiarano nel commento in testa (collegamento wireless, trasporto
   USB, controlli dei certificati).
 - **aasdk** (https://github.com/opencardev/aasdk, GPL-3.0-or-later): le definizioni dei messaggi in `aap/src/main/proto/`
   (vedi `aap/src/main/proto/NOTICE.md`).

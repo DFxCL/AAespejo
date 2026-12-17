@@ -8,8 +8,6 @@
     <string name="notification_text">Tocca per fermare</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">Apri README</string>
-    <string name="open_readme_desc">Leggi la documentazione dell\'app su GitHub</string>
     <string name="change_language">Cambia Lingua App</string>
     <string name="change_language_desc">Apri le impostazioni di sistema per cambiare lingua</string>
     <string name="change_button">Cambia</string>
@@ -55,8 +53,6 @@
     <!-- Settings -->
     <string name="settings_title">Impostazioni</string>
     <string name="back_button">Indietro</string>
-    <string name="theme_mode_label">Modalità Tema App</string>
-    <string name="theme_mode_desc">Forza lo stile chiaro o scuro sul display dell\'auto</string>
     <string name="theme_force_label">Forza modalità tema</string>
     <string name="theme_force_desc_on">Modalità manuale attiva</string>
     <string name="theme_force_desc_off">Segue automaticamente il tema del dispositivo</string>
@@ -68,7 +64,6 @@
     <string name="auto_open_favorite_label">Usa Preferito come pagina iniziale</string>
     <string name="auto_open_favorite_desc">Carica automaticamente un preferito specifico invece della dashboard</string>
     <string name="selected_favorite_label">Preferito selezionato</string>
-    <string name="auto_open_none">Nessuno (Apri Dashboard)</string>
     <string name="autoplay_label">Riproduzione automatica media</string>
     <string name="autoplay_desc">Consente l\'avvio immediato di audio e video all\'apertura delle schede. Riprende anche ciò che suonava quando l\'auto si ricollega.</string>
     <string name="weather_widget_label">Widget Meteo nella Barra del Player</string>
@@ -99,10 +94,8 @@
     <string name="persistent_nav_label">Tasto navigazione persistente</string>
     <string name="persistent_nav_desc">Mantieni il tasto di navigazione sempre visibile (disabilita auto-nascondi)</string>
     <string name="tab_bar_mode_label">Visibilità barra schede</string>
-    <string name="tab_bar_mode_off">Spenta</string>
     <string name="tab_bar_mode_auto">Dissolvenza</string>
     <string name="tab_bar_mode_always">Sempre attiva</string>
-    <string name="tab_bar_mode_desc">Scegli se la barra delle schede deve sparire o restare fissa</string>
     <string name="tab_bar_enable_label">Barra delle schede</string>
     <string name="tab_bar_enable_desc">Abilita una barra orizzontale per le schede aperte direttamente sopra il browser</string>
     <string name="forward_button">Avanti</string>
@@ -111,7 +104,6 @@
     <string name="desktop_mode_label">Modalità Desktop</string>
     <string name="desktop_zoom_label">Zoom Desktop: %d%%</string>
     <string name="mobile_zoom_label">Zoom Mobile: %d%%</string>
-    <string name="mobile_zoom_desc">Regola lo zoom delle pagine web in modalità mobile</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">Blocca annunci intrusivi e tracker</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -126,7 +118,6 @@
     <string name="force_english_label">Forza lingua inglese</string>
     <string name="force_english_desc">Usa sempre l\'inglese indipendentemente dalla lingua di sistema</string>
     <string name="search_engine_label">Motore di ricerca predefinito</string>
-    <string name="search_engine_desc">Scegli il motore per la ricerca rapida</string>
     <string name="search_engine_custom_on">Motore personalizzato attivo</string>
     <string name="search_engine_custom_off">Predefinito: Google</string>
     <string name="search_engine_selection_label">Seleziona motore:</string>
@@ -184,18 +175,12 @@
     <string name="update_not_newer">È già installata questa versione o una più recente</string>
     <string name="update_unreadable">Impossibile leggere l\'aggiornamento scaricato: riprova, o scaricalo dalla pagina delle release</string>
     <string name="update_ready_title">Aggiornamento OrionWeb pronto</string>
-    <string name="update_ready_text">Tocca per installarlo con KingInstaller</string>
-    <string name="kinginstaller_not_found">KingInstaller non trovata! Installazione annullata per mantenere la visibilità su Android Auto.</string>
+    <string name="update_ready_text">Tocca per installarlo</string>
 
-    <string name="settings_footer_github">Progetto GitHub</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">Aggiorna dimensione cache</string>
-    <string name="settings_footer_donation">Se ti piace il progetto, puoi offrirmi un caffè per supportare le ore di sonno perse a scrivere questo codice a litigare con Gemini 😂</string>
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">Ripristina Preferiti Predefiniti</string>
-    <string name="reset_favorites_desc">Riporta i preferiti della schermata iniziale ai siti predefiniti originali</string>
-    <string name="add_missing_favorites_label">Carica Nuovi Preferiti</string>
     <string name="add_missing_favorites_desc">Aggiungi i siti predefiniti mancanti alla tua lista attuale senza resettarla</string>
     <string name="reset_button">Ripristina</string>
     <string name="add_button">Aggiungi</string>
@@ -208,8 +193,6 @@
     <string name="export_settings_label">Esporta Impostazioni e Preferiti</string>
     <string name="export_settings_desc">Salva in un file preferiti, impostazioni, liste di TV, Radio e Podcast, canali e stazioni preferiti, podcast seguiti, AdBlock e permessi dei siti. Il file contiene anche indirizzi e password delle liste: tienilo per te.</string>
     <string name="export_button">Esporta</string>
-    <string name="import_settings_label">Importa Impostazioni e Preferiti</string>
-    <string name="import_settings_desc">Ripristina preferiti e impostazioni da un file di backup</string>
     <string name="import_button">Importa</string>
     <string name="backup_success">Backup salvato.</string>
     <string name="backup_error">Errore durante il backup.</string>
@@ -455,7 +438,6 @@
     <string name="podcast_rss_error">Feed non valido o non raggiungibile</string>
     <string name="podcast_opml_error">Impossibile leggere il file. Seleziona un OPML accessibile.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">Altre App</string>
     <string name="vapp_tile_label">App del telefono</string>
     <string name="apps_title">Altre App</string>
     <string name="apps_search">Cerca un\'app</string>
@@ -475,8 +457,6 @@
     <string name="vapp_keyboard">Tastiera</string>
     <string name="vapp_standby_now">Spegni lo schermo del telefono</string>
     <string name="vapp_close">Chiudi l\'app</string>
-    <string name="vapp_sidebar_show">Mostra la barra</string>
-    <string name="vapp_sidebar_hide">Nascondi la barra</string>
     <string name="dock_turn_off">Spegni la sidebar (torna al menu rotondo)</string>
     <string name="dock_more">Altri tasti</string>
     <string name="vapp_phone_asleep">Il telefono è andato in standby. Tocca lo schermo dell\'auto per riattivarlo.</string>
@@ -533,8 +513,6 @@
     <string name="vapp_mirror_waiting_consent">Dai il consenso alla condivisione dello schermo sul telefono e tieni lo schermo acceso</string>
     <string name="vapp_mirror_rotate">Ruota</string>
     <string name="vapp_mirror_recents">App recenti</string>
-    <string name="vapp_mirror_brightness_down">Abbassa la luminosità</string>
-    <string name="vapp_mirror_brightness_up">Alza la luminosità</string>
     <string name="vapp_mirror_brightness">Luminosità</string>
     <string name="vapp_mirror_overlay_label">Visualizza sopra altre app (oscuramento automatico)</string>
     <string name="vapp_mirror_overlay_desc">Permette al mirroring di abbassare da solo la luminosità vera del telefono dopo un po\' senza tocchi, e di riportarla su subito al primo tocco.</string>
@@ -624,8 +602,6 @@
     <string name="phone_access_off">L\'accesso alle notifiche non è ancora consentito</string>
     <string name="phone_hide_text_label">Nascondi il testo dei messaggi</string>
     <string name="phone_hide_text_desc">Nella pagina si vede solo chi ha scritto, non cosa: utile con i passeggeri in auto. Anche la lettura a voce è spenta.</string>
-    <string name="favorite_default_name_14">Messaggi</string>
-    <string name="favorite_default_name_15">Telefono</string>
     <string name="phone_calls_no_permission">Per rispondere e chiamare OrionWeb ha bisogno dei permessi: tocca «Consenti le chiamate» in Impostazioni > Telefono e messaggi, sul telefono.</string>
     <string name="phone_calls_incoming">Chiamata in arrivo</string>
     <string name="phone_calls_in_progress">In chiamata</string>
@@ -865,8 +841,6 @@
     <string name="settings_category_direct_advanced">Avanzate e prove</string>
     <string name="direct_advanced_intro">Qui non serve niente per usare la modalità diretta: è per quando qualcosa non va, o per provare senza un\'auto.</string>
     <string name="direct_intro">OrionWeb prende il posto di Android Auto e parla da solo con l\'auto, senza i limiti di Android Auto. Sperimentale: non funziona su tutte le auto. Accendila e segui i tre passi.</string>
-    <string name="direct_step_cert">1. Certificato</string>
-    <string name="direct_step_cert_desc">Molte auto accettano solo un telefono con il certificato di Android Auto. Si scarica una volta.</string>
     <string name="direct_step_perm">1. Permessi</string>
     <string name="direct_step_perm_desc">Concedi quello che OrionWeb chiede: Bluetooth e dispositivi vicini.</string>
     <string name="direct_step_car">2. La tua auto</string>

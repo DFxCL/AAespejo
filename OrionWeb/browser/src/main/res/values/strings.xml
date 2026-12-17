@@ -8,8 +8,6 @@
     <string name="notification_text">Tap to stop</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">Open README</string>
-    <string name="open_readme_desc">Read the app documentation on GitHub</string>
     <string name="change_language">Change App Language</string>
     <string name="change_language_desc">Open system language settings to change app language</string>
     <string name="change_button">Change</string>
@@ -55,8 +53,6 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="back_button">Back</string>
-    <string name="theme_mode_label">App Theme Mode</string>
-    <string name="theme_mode_desc">Force dark or light style on AA display</string>
     <string name="theme_force_label">Force theme mode</string>
     <string name="theme_force_desc_on">Manual mode active</string>
     <string name="theme_force_desc_off">Follow system theme automatically</string>
@@ -68,7 +64,6 @@
     <string name="auto_open_favorite_label">Use Favorite as Startup Page</string>
     <string name="auto_open_favorite_desc">Automatically load a specific favorite instead of the dashboard</string>
     <string name="selected_favorite_label">Selected Favorite</string>
-    <string name="auto_open_none">None (Open Dashboard)</string>
     <string name="autoplay_label">Autoplay media</string>
     <string name="autoplay_desc">Allow audio and video to start immediately when opening tabs. Also resumes what was playing when the car reconnects.</string>
     <string name="weather_widget_label">Weather Widget in Player Bar</string>
@@ -99,10 +94,8 @@
     <string name="persistent_nav_label">Persistent Navigation Button</string>
     <string name="persistent_nav_desc">Keep navigation button always visible (disable auto-hide)</string>
     <string name="tab_bar_mode_label">Tab Bar Visibility</string>
-    <string name="tab_bar_mode_off">Off</string>
     <string name="tab_bar_mode_auto">Auto-hide</string>
     <string name="tab_bar_mode_always">Always on</string>
-    <string name="tab_bar_mode_desc">Choose if the horizontal tab bar should be hidden or fixed</string>
     <string name="tab_bar_enable_label">Tab Bar</string>
     <string name="tab_bar_enable_desc">Enable a horizontal bar for open tabs directly above the browser</string>
     <string name="forward_button">Forward</string>
@@ -111,7 +104,6 @@
     <string name="desktop_mode_label">Desktop Mode</string>
     <string name="desktop_zoom_label">Desktop Zoom: %d%%</string>
     <string name="mobile_zoom_label">Mobile Zoom: %d%%</string>
-    <string name="mobile_zoom_desc">Adjust the zoom of web pages in mobile mode</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">Block intrusive ads and trackers</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -126,7 +118,6 @@
     <string name="force_english_label">Force English Language</string>
     <string name="force_english_desc">Always use English regardless of system language</string>
     <string name="search_engine_label">Default Search Engine</string>
-    <string name="search_engine_desc">Choose engine for quick search</string>
     <string name="search_engine_custom_on">Custom engine active</string>
     <string name="search_engine_custom_off">Default: Google</string>
     <string name="search_engine_selection_label">Select engine:</string>
@@ -184,47 +175,24 @@
     <string name="update_not_newer">This version or a newer one is already installed</string>
     <string name="update_unreadable">Could not read the downloaded update: try again, or download it from the releases page</string>
     <string name="update_ready_title">OrionWeb update ready</string>
-    <string name="update_ready_text">Tap to install it with KingInstaller</string>
+    <string name="update_ready_text">Tap to install it</string>
     <string name="debug_update_test_label" translatable="false">Update test (debug build)</string>
-    <string name="debug_update_test_desc" translatable="false">Pretend version 2.3 is installed: the update banner, the notification and the download of the latest GitHub release appear, and even an older release is handed to KingInstaller.</string>
-    <string name="kinginstaller_not_found">KingInstaller not found! Update cancelled to maintain Android Auto visibility.</string>
+    <string name="debug_update_test_desc" translatable="false">Pretend version 2.3 is installed: the update banner, the notification and the download of the latest GitHub release appear, and even an older release is handed to the installer.</string>
 
-    <string name="settings_footer_github">GitHub Project</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">Refresh cache size</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">If you like the project, you can buy me a coffee to support the hours of sleep lost writing this code and arguing with Gemini 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -238,8 +206,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">Reset Default Favorites</string>
-    <string name="reset_favorites_desc">Restore home screen favorites to original default sites</string>
-    <string name="add_missing_favorites_label">Load New Favorites</string>
     <string name="add_missing_favorites_desc">Add missing default sites to your current list without resetting it</string>
     <string name="reset_button">Reset</string>
     <string name="add_button">Add</string>
@@ -252,8 +218,6 @@
     <string name="export_settings_label">Export Settings &amp; Bookmarks</string>
     <string name="export_settings_desc">Saves bookmarks, settings, TV, Radio and Podcast lists, favorite channels and stations, followed podcasts, AdBlock and site permissions to a file. The file also holds the addresses and passwords of the lists: keep it to yourself.</string>
     <string name="export_button">Export</string>
-    <string name="import_settings_label">Import Settings &amp; Bookmarks</string>
-    <string name="import_settings_desc">Restore bookmarks and settings from a backup file</string>
     <string name="import_button">Import</string>
     <string name="backup_success">Backup saved.</string>
     <string name="backup_error">Backup failed.</string>
@@ -481,7 +445,6 @@
     <string name="player_single_video_seek" translatable="false">−10 s / +10 s</string>
     <string name="player_single_video_skip">Previous / next video</string>
     <string name="favorite_default_name_12" translatable="false">Podcast</string>
-    <string name="favorite_default_url_12" translatable="false">https://player.local/podcast</string>
     <string name="podcast_title">Podcasts</string>
     <string name="podcast_search">Search podcasts</string>
     <string name="podcast_all">All</string>
@@ -503,8 +466,6 @@
     <string name="podcast_rss_error">Not a valid feed, or it cannot be reached</string>
     <string name="podcast_opml_error">Could not read the file. Choose an accessible OPML file.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">Other Apps</string>
-    <string name="favorite_default_url_13" translatable="false">https://player.local/apps</string>
     <string name="vapp_tile_label">Phone app</string>
     <string name="apps_title">Other Apps</string>
     <string name="apps_search">Search apps</string>
@@ -524,8 +485,6 @@
     <string name="vapp_keyboard">Keyboard</string>
     <string name="vapp_standby_now">Dim the phone screen</string>
     <string name="vapp_close">Close the app</string>
-    <string name="vapp_sidebar_show">Show the bar</string>
-    <string name="vapp_sidebar_hide">Hide the bar</string>
     <string name="dock_turn_off">Turn off the sidebar (back to the round menu)</string>
     <string name="dock_more">More buttons</string>
     <string name="vapp_phone_asleep">The phone went to sleep. Tap the car screen to wake it.</string>
@@ -582,8 +541,6 @@
     <string name="vapp_mirror_waiting_consent">Allow screen sharing on the phone and keep the screen on</string>
     <string name="vapp_mirror_rotate">Rotate</string>
     <string name="vapp_mirror_recents">Recent apps</string>
-    <string name="vapp_mirror_brightness_down">Lower brightness</string>
-    <string name="vapp_mirror_brightness_up">Raise brightness</string>
     <string name="vapp_mirror_brightness">Brightness</string>
     <string name="vapp_mirror_overlay_label">Display over other apps (automatic dimming)</string>
     <string name="vapp_mirror_overlay_desc">Lets mirroring dim the phone\'s real screen by itself after a while with no touch on it, and bring it straight back on the first touch.</string>
@@ -673,9 +630,6 @@
     <string name="phone_access_off">Notification access is not allowed yet</string>
     <string name="phone_hide_text_label">Hide the text of messages</string>
     <string name="phone_hide_text_desc">On the page only who wrote is shown, not what: useful with passengers in the car. Reading aloud is off too.</string>
-    <string name="favorite_default_name_14">Messages</string>
-    <string name="favorite_default_name_15">Phone</string>
-    <string name="favorite_default_url_15" translatable="false">https://player.local/phone</string>
     <string name="phone_calls_no_permission">To answer and make calls OrionWeb needs permissions: tap «Allow calls» in Settings > Phone and messages, on the phone.</string>
     <string name="phone_calls_incoming">Incoming call</string>
     <string name="phone_calls_in_progress">On the call</string>
@@ -706,7 +660,6 @@
     <string name="phone_voice_confirm_desc">Before sending a reply or making a call by voice, OrionWeb repeats it and waits for «yes / send» or «cancel». With it off the reply stays on the page as a draft and the call starts at once. You can always confirm with a tap.</string>
     <string name="phone_auto_read_label">Read new messages aloud</string>
     <string name="phone_auto_read_desc">When a message arrives it is read aloud by itself (not while on a call). Off by default. Off too with the text hidden.</string>
-    <string name="favorite_default_url_14" translatable="false">https://player.local/messages</string>
     <string name="direct_channel_name">Direct mode</string>
     <string name="direct_notification_title">OrionWeb direct mode</string>
     <string name="direct_notification_text">Connection to the car</string>
@@ -916,8 +869,6 @@
     <string name="settings_category_direct_advanced">Advanced and tests</string>
     <string name="direct_advanced_intro">Nothing here is needed to use direct mode: it is for when something doesn\'t work, or to try without a car.</string>
     <string name="direct_intro">OrionWeb takes the place of Android Auto and talks to the car by itself, without Android Auto\'s limits. Experimental: it doesn\'t work in every car. Turn it on and follow the three steps.</string>
-    <string name="direct_step_cert">1. Certificate</string>
-    <string name="direct_step_cert_desc">Many cars only accept a phone with Android Auto\'s certificate. Download it once.</string>
     <string name="direct_step_perm">1. Permissions</string>
     <string name="direct_step_perm_desc">Allow what OrionWeb asks for: Bluetooth and nearby devices.</string>
     <string name="direct_step_car">2. Your car</string>

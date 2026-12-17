@@ -1,0 +1,551 @@
+package com.orionweb.app.car
+import com.orionweb.app.car.WideScreen.Companion.MAX_USER_AGENT_RELOADS
+import com.orionweb.app.car.WideScreen.Companion.IN_WIDE_SCRIPT
+import com.orionweb.app.car.WideScreen.Companion.WIDE_DESKTOP_SCALE
+import com.orionweb.app.car.WideScreen.Companion.HOME
+import com.orionweb.app.car.WideScreen.Companion.INPUT_POPUP_TIMEOUT_MS
+import com.orionweb.app.car.WideScreen.Companion.TAG
+import com.orionweb.app.car.WideScreen.Companion.WIDE_DISPLAY_SCALE
+import com.orionweb.app.web.DesktopSpoofScripts
+import com.orionweb.app.web.MediaCommandScripts
+import com.orionweb.app.web.PageGestureScripts
+import com.orionweb.app.web.SpotifyScripts
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Bitmap
+import android.net.Uri
+import android.net.http.SslError
+import android.os.Message
+import android.os.SystemClock
+import android.util.Log
+import android.view.View
+import android.webkit.CookieManager
+import android.webkit.GeolocationPermissions
+import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.SslErrorHandler
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.FrameLayout
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import com.orionweb.app.mediaservice.MediaSessionManager
+import com.orionweb.app.settings.AdBlockSettings
+import com.orionweb.app.settings.AppSettings
+import com.orionweb.app.smartphone.VirtualApps
+import com.orionweb.app.adblock.AdBlockHost
+import com.orionweb.app.utils.AppLog
+import com.orionweb.app.input.BtInputRouter
+import com.orionweb.app.web.DaznManager
+import com.orionweb.app.web.DaznProxy
+import com.orionweb.app.web.JsDialogRequest
+import com.orionweb.app.web.PageBridge
+import com.orionweb.app.web.addCommonPageScripts
+import com.orionweb.app.pages.HomeApi
+import com.orionweb.app.pages.LocalPlayer
+import com.orionweb.app.adblock.PopupGuard
+import com.orionweb.app.update.UpdateManager
+import com.orionweb.app.web.UrlUtils
+import com.orionweb.app.voice.VoiceCommandRouter
+import com.orionweb.app.voice.VoiceCommands
+import com.orionweb.app.web.WebViewScriptRouter
+import com.orionweb.app.web.YouTubeManager
+
+/** The WebView of a page of the Wide (settings, clients, bridge, downloads, popups); [secondary] is the second page of the two-page split. */
+// [secondary]: la seconda pagina dello schermo diviso a due pagine (con la sua sessione multimediale)
+internal fun WideScreen.buildPageWebView(ctx: Context, secondary: Boolean, popupOverlay: FrameLayout): WebView = WebView(ctx).apply {
+    // I timer sono di tutto il processo: se la Main era a riposo, vanno riaccesi
+    com.orionweb.app.utils.BackgroundRest.wake("the Wide")
+    val msm = if (secondary) mediaSessionManagerB else mediaSessionManager
+    settings.apply {
+        javaScriptEnabled = true
+        domStorageEnabled = true
+        // Come la Main (audit S8, 30/10/2026): Zappr funziona anche così (confermato dall'utente, 06/12/2026), quindi
+        // niente motivo di lasciare passare i contenuti misti ATTIVI (javascript, iframe) qui sulla Wide
+        mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+        loadWithOverviewMode = true
+        useWideViewPort = true
+        setSupportZoom(true)
+        builtInZoomControls = true
+        displayZoomControls = false
+        mediaPlaybackRequiresUserGesture = !AppSettings.autoplayMedia.value
+        applyDarkMode(this)
+    }
+
+    CookieManager.getInstance().setAcceptCookie(true)
+    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+
+    msm.connect()
+    msm.apply {
+        onPlay = { evaluateJavascript(MediaCommandScripts.PLAY_SCRIPT.trimIndent(), null); postDelayed({ evaluateJavascript(SpotifyScripts.SPOTIFY_COMMAND_STATE_SCRIPT) { r -> if (r != null && r != "\"none\"" && r != "null") android.util.Log.i("SpotifyCmd", r) } }, 500) }
+        onPause = { evaluateJavascript(MediaCommandScripts.PAUSE_SCRIPT.trimIndent(), null); postDelayed({ evaluateJavascript(SpotifyScripts.SPOTIFY_COMMAND_STATE_SCRIPT) { r -> if (r != null && r != "\"none\"" && r != "null") android.util.Log.i("SpotifyCmd", r) } }, 500) }
+        onStop = { evaluateJavascript(MediaCommandScripts.STOP_SCRIPT.trimIndent(), null) }
+        onSkipToNext = { evaluateJavascript(MediaCommandScripts.NEXT_SCRIPT.trimIndent(), null) }
+        onSkipToPrevious = { evaluateJavascript(MediaCommandScripts.PREVIOUS_SCRIPT.trimIndent(), null) }
+        onSeekTo = { pos -> evaluateJavascript(MediaCommandScripts.getSeekScript(pos), null) }
+        singleVideoAsTracks = {
+            AppSettings.youtubeVideoSkip.value && VoiceCommands.isYouTubeUrl("https://$pageHost/")
+        }
+    }
+    // Titolo della pagina finché il sito non invia i metadati del media
+    msm.fallbackTitle = { title }
+    msm.pageUrl = { url }
+
+    // Gli script di tutte le schermate, poi quelli solo della Wide
+    addCommonPageScripts(carContext)
+    if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+        // Le pagine di CarWeb nella Wide sanno di esserlo: la loro barra in alto lascia libero l'angolo del tasto
+        // che l'host vuole per forza (player.css, .in-wide)
+        WebViewCompat.addDocumentStartJavaScript(this, IN_WIDE_SCRIPT, setOf("https://player.local", "https://home.local"))
+        // Blocca il doppio tap to zoom in tutte le pagine
+        WebViewCompat.addDocumentStartJavaScript(this, PageGestureScripts.getDisableDoubleTapScript(), setOf("*"))
+        // Identità desktop completa (platform, userAgentData, ...) prima degli script del sito,
+        // solo sulle pagine chieste con lo user agent desktop: la Wide cambia sito nella stessa
+        // WebView e da onPageStarted lo script arriva tardi (WhatsApp Web lo controlla subito)
+        WebViewScriptRouter.installedChromeVersion(ctx)?.let { chromeVersion ->
+            WebViewCompat.addDocumentStartJavaScript(
+                this,
+                DesktopSpoofScripts.getDesktopSpoofScriptForDesktopUa(chromeVersion),
+                setOf("*")
+            )
+        }
+    }
+
+    addJavascriptInterface(
+        object : PageBridge() {
+            override val serviceContext: Context get() = carContext
+            override val textContext: Context get() = strings
+            override fun hostOfPage(): String? = pageHost
+            override val guardAttempts: PopupGuard.Attempts get() = popupAttempts
+
+            override val mediaSession: MediaSessionManager? get() = msm
+            override val logTag: String get() = "WideScreenBridge"
+
+            // Il punto d'ascolto per riprendere alla riapertura della Wide (opzione «Riproduzione automatica media»)
+            override fun rememberPlayback(isPlaying: Boolean, time: Float, minIntervalMs: Long) {
+                if (!secondary) this@buildPageWebView.rememberWideResume(isPlaying, time)
+            }
+
+            override fun recentTapFor(action: String): Boolean = this@buildPageWebView.hasRecentTap(action)
+            override fun openTab(url: String) = loadInPage(url)
+            override fun openLinkTab(url: String) = loadInPage(url)
+            override fun openPopupWindow(url: String) = loadInPage(url)
+
+            // La Wide non ha schede né finestre popup: quello che la pagina chiede di aprire si carica con il loadUrl della Wide
+            private fun loadInPage(url: String) {
+                post { this@buildPageWebView.loadUrl(url) }
+            }
+
+            // DAZN: al clic su un evento passa alla modalità desktop
+            @JavascriptInterface
+            @Suppress("unused")
+            fun onDaznEventClicked(eventUrl: String) {
+                post {
+                    if (!daznDesktopForced) {
+                        daznDesktopForced = true
+                        WebViewScriptRouter.setDesktopUserAgent(this@apply, carContext)
+                        if (eventUrl.startsWith("http")) {
+                            this@buildPageWebView.loadUrl(eventUrl)
+                        } else {
+                            this@apply.reload()
+                        }
+                    }
+                }
+            }
+
+            // Chiamato dagli script quando serve l'AdBlock di YouTube
+            @JavascriptInterface
+            @Suppress("unused")
+            fun onStartAdBlock() {
+                post {
+                    WebViewScriptRouter.injectYouTubeAdBlockIfNeeded(
+                        this@apply,
+                        this@apply.url,
+                        AdBlockSettings.isYouTubeEnabled.value
+                    )
+                }
+            }
+
+            @JavascriptInterface
+            @Suppress("unused")
+            fun onStartInput() {
+                post {
+                    if (SystemClock.uptimeMillis() < suppressInputPopupUntil || isPageCovered() || BtInputRouter.capturing) return@post
+                    popupOverlay.visibility = View.VISIBLE
+                    isInputPopupVisible = true
+                    updatePopupPosition()
+                    handler.removeCallbacks(hidePopupRunnable)
+                    handler.postDelayed(hidePopupRunnable, INPUT_POPUP_TIMEOUT_MS)
+                }
+            }
+        },
+        "AndroidBridge"
+    )
+
+    webChromeClient = object : WebChromeClient() {
+        override fun onConsoleMessage(consoleMessage: android.webkit.ConsoleMessage?): Boolean {
+            val msg = consoleMessage?.message().orEmpty()
+            if (msg.startsWith("AABrowser AdBlock:") || msg.startsWith("AABrowser: ad ") || msg.startsWith("AABrowser: after ad")) {
+                android.util.Log.i("AdBlockJs", msg.take(300))
+            }
+            return super.onConsoleMessage(consoleMessage)
+        }
+
+        // Sull'auto il selettore non si apre: la pagina riceve l'ultima scelta fatta sul telefono,
+        // se il sito ha il permesso
+        override fun onShowFileChooser(
+            webView: WebView?,
+            filePathCallback: ValueCallback<Array<Uri>>?,
+            fileChooserParams: FileChooserParams?
+        ): Boolean = filePathCallback != null && sitePrompts.onCarFileRequest(
+            webView?.url,
+            filePathCallback,
+            fileChooserParams?.mode ?: FileChooserParams.MODE_OPEN
+        )
+
+        override fun onCreateWindow(
+            view: WebView?,
+            isDialog: Boolean,
+            isUserGesture: Boolean,
+            resultMsg: Message?
+        ): Boolean {
+            val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
+            val dummyWebView = WebView(view?.context ?: return false).apply {
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                        request?.url?.toString()?.let { url ->
+                            loadUrl(url)
+                        }
+                        return true
+                    }
+                }
+            }
+            transport.webView = dummyWebView
+            resultMsg.sendToTarget()
+            return true
+        }
+
+        override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
+            if (view == null || callback == null) return
+            showCustomView(view, callback)
+        }
+
+        override fun onHideCustomView() {
+            hideCustomView()
+        }
+
+        // DRM sempre, microfono come scelto per il sito, fotocamera mai
+        override fun onPermissionRequest(request: PermissionRequest?) {
+            request?.let(sitePrompts::onPermissionRequest)
+        }
+
+        override fun onPermissionRequestCanceled(request: PermissionRequest?) {
+            request?.let(sitePrompts::onPermissionRequestCanceled)
+        }
+
+        override fun onGeolocationPermissionsShowPrompt(
+            origin: String?,
+            callback: GeolocationPermissions.Callback?
+        ) {
+            sitePrompts.onGeolocationPrompt(origin, callback)
+        }
+
+        override fun onGeolocationPermissionsHidePrompt() {
+            sitePrompts.onGeolocationHidePrompt()
+        }
+
+        override fun onJsAlert(view: WebView?, url: String?, message: String?, result: android.webkit.JsResult?): Boolean =
+            result != null && showJsDialog(JsDialogRequest(JsDialogRequest.Kind.ALERT, url, message, null, result))
+
+        override fun onJsConfirm(view: WebView?, url: String?, message: String?, result: android.webkit.JsResult?): Boolean =
+            result != null && showJsDialog(JsDialogRequest(JsDialogRequest.Kind.CONFIRM, url, message, null, result))
+
+        // "Vuoi lasciare la pagina?": senza risposta la WebView, qui senza Activity, annulla e il
+        // tasto indietro non fa niente
+        override fun onJsBeforeUnload(view: WebView?, url: String?, message: String?, result: android.webkit.JsResult?): Boolean =
+            result != null && showJsDialog(JsDialogRequest(JsDialogRequest.Kind.CONFIRM, url, message, null, result))
+
+        // I messaggi di Android Auto non hanno un campo di testo: la pagina riceve Annulla
+        override fun onJsPrompt(view: WebView?, url: String?, message: String?, defaultValue: String?, result: android.webkit.JsPromptResult?): Boolean {
+            result?.cancel()
+            return true
+        }
+    }
+
+    webViewClient = @SuppressLint("MissingOnRenderProcessGone")
+    object : WebViewClient() {
+        override fun shouldInterceptRequest(
+            view: WebView?,
+            request: WebResourceRequest?
+        ): WebResourceResponse? {
+            // Prima che la pagina nuova esegua i suoi script (onPageStarted arriva dopo)
+            if (request?.isForMainFrame == true) pageHost = request.url?.host
+
+            // Lettore locale dell'app (https://player.local/), lo stesso della Main
+            LocalPlayer.intercept(carContext, request)?.let { return it }
+
+            val urlString = request?.url?.toString() ?: ""
+
+            // La home della Wide: una pagina dell'app (HomeApi) con i colori dell'app e i preferiti modificabili
+            HomeApi.intercept(carContext, request)?.let { return it }
+
+            if (AdBlockHost.shouldBlock(urlString, pageHost)) {
+                return AdBlockHost.blockedResponse(request)
+            }
+            // DAZN: risposta alle richieste CORS "OPTIONS" delle sue chiamate: solo DAZN, col dominio esatto (DaznProxy)
+            DaznProxy.preflightResponse(request)?.let { return it }
+
+            return super.shouldInterceptRequest(view, request)
+        }
+
+        override fun shouldOverrideUrlLoading(
+            view: WebView?,
+            request: WebResourceRequest?
+        ): Boolean {
+            val url = request?.url?.toString() ?: ""
+
+            // Un'app del telefono (app://pacchetto): solo dalla home e dalla pagina "Altre App" di CarWeb, dopo
+            // un tocco. Da un sito qualunque no: aprirebbe app del telefono a sua scelta
+            if (VirtualApps.isAppUrl(url)) {
+                val trusted = view?.url?.let { it.startsWith(HomePage.BASE_URL) || LocalPlayer.isAppsUrl(it) } == true
+                if (request?.isForMainFrame == true && request.hasGesture() && trusted) {
+                    handler.post { this@buildPageWebView.loadUrl(url) }
+                }
+                return true
+            }
+
+            // Interruttori e avviso di aggiornamento valgono solo dalla home: qualunque pagina
+            // poteva aprire "about:toggle_…" e chiudere la Wide
+            if (url.startsWith("about:toggle_") || url.startsWith(HomePage.UPDATE_DOWNLOAD) ||
+                url.startsWith(HomePage.UPDATE_DISMISS)
+            ) {
+                val fromHome = request?.isForMainFrame == true &&
+                        view?.url?.startsWith(HomePage.BASE_URL) == true
+                if (!fromHome) return true
+            }
+
+            if (url.startsWith(HomePage.UPDATE_DOWNLOAD)) {
+                startUpdateDownload()
+                return true
+            }
+
+            if (url.startsWith(HomePage.OPEN_MAIN)) {
+                MainHandOver.openMainSoon(carContext)
+                return true
+            }
+
+            // I tasti in alto della home: la lente e il microfono, come nella home della Main
+            if (url.startsWith(HomePage.SEARCH)) {
+                handler.post { openSearch() }
+                return true
+            }
+            if (url.startsWith(HomePage.VOICE)) {
+                handler.post { toggleVoiceCommand() }
+                return true
+            }
+
+            if (url.startsWith(HomePage.UPDATE_DISMISS)) {
+                UpdateManager.isBannerDismissed = true
+                showHome()
+                return true
+            }
+
+            // Link "intent://": usa l'indirizzo di ripiego invece di aprire un'app. Solo dalla
+            // pagina principale e solo verso indirizzi web: un iframe (es. una pubblicità) con
+            // ripiego "javascript:" faceva eseguire il suo codice nella pagina
+            if (url.startsWith("intent://")) {
+                if (request?.isForMainFrame != true) return true
+                UrlUtils.intentFallbackUrl(url)?.let { target ->
+                    if (isDazn(target)) daznDesktopForced = true
+                    this@buildPageWebView.loadUrl(target)
+                }
+                return true
+            }
+
+            // Pagine pubblicitarie, e la pagina che va altrove subito dopo un pop-up: si resta qui
+            if (request?.isForMainFrame == true && !PopupGuard.allowsNavigation(
+                    url, pageHost, request.hasGesture(), request.isRedirect, popupAttempts
+                )
+            ) {
+                return true
+            }
+
+            // DAZN: le pagine evento funzionano solo in modalità desktop
+            if (isDazn(url) &&
+                (url.contains("/watch/") || url.contains("/event/") || url.contains("/video/")) &&
+                !daznDesktopForced
+            ) {
+                daznDesktopForced = true
+                this@buildPageWebView.loadUrl(url)
+                return true
+            }
+
+            val scheme = request?.url?.scheme
+            val isWeb = scheme == "http" || scheme == "https"
+
+            // Il sito vuole l'altra identità (desktop o mobile): la richiesta deve partire già con lo
+            // user agent giusto, altrimenti il server manda la versione sbagliata (es. WhatsApp Web
+            // aperto dalla home). Qui arrivano solo le GET: ricaricarle non perde dati
+            if (isWeb && request?.isForMainFrame == true && view != null &&
+                !url.startsWith(HomePage.BASE_URL) &&
+                userAgentReloads < MAX_USER_AGENT_RELOADS &&
+                needsDesktopForUrl(url) != WebViewScriptRouter.hasDesktopUserAgent(view)
+            ) {
+                userAgentReloads++
+                this@buildPageWebView.loadUrl(url)
+                return true
+            }
+
+            // Blocca market:// e ogni altro schema non web
+            return !isWeb
+        }
+
+        override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+            pageHost = url?.let { Uri.parse(it).host }
+            val isHomePage = url?.startsWith(HomePage.BASE_URL) == true
+
+            // Nuova pagina (anche la home): il media della precedente non esiste più,
+            // e neanche le sue richieste in attesa di un avviso di certificato o di un permesso
+            msm.releaseMediaFocus()
+            sslPrompts.cancelAll()
+            sitePrompts.onPageStarted(url)
+            jsDialogScreen?.finish()
+
+            // Zoom disattivato solo sulla home
+            view?.settings?.setSupportZoom(!isHomePage)
+            view?.settings?.builtInZoomControls = true
+
+            // Applica modalità scura in base alle impostazioni
+            view?.settings?.let { applyDarkMode(it) }
+
+            // Autoplay: su DAZN sempre consentito, e su YouTube dopo il comando vocale "metti …"
+            if (!VoiceCommands.isYouTubeUrl(url)) voiceAutoplay = false
+            // Ripresa alla riapertura della Wide: il video parte anche senza tocco
+            if (VoiceCommandRouter.consumeAutoplay(VoiceCommandRouter.Target.WIDE, url) ||
+                VoiceCommandRouter.isResumeTarget(VoiceCommandRouter.Target.WIDE, url)
+            ) voiceAutoplay = true
+            // Le pagine di CarWeb Media partono solo se glielo si chiede (tocco o comando vocale)
+            view?.settings?.mediaPlaybackRequiresUserGesture =
+                !AppSettings.autoplayMedia.value && !isDazn(url) && !voiceAutoplay &&
+                        !LocalPlayer.isPlayerUrl(url)
+
+            // Uscendo da DAZN si torna alla modalità normale
+            if (!isHomePage && !isDazn(url)) daznDesktopForced = false
+
+            if (view != null && !isHomePage) {
+                applyUserAgent(view, url)
+                if (needsDesktopForUrl(url)) {
+                    val ua = view.settings.userAgentString.orEmpty()
+                    val chromeVersion = Regex("Chrome/([0-9.]+)")
+                        .find(ua)?.groups?.get(1)?.value ?: "152.0.0.0"
+                    view.evaluateJavascript(
+                        DesktopSpoofScripts.getDesktopSpoofScript(chromeVersion),
+                        null
+                    )
+                }
+            }
+        }
+
+        override fun onPageFinished(view: WebView?, url: String?) {
+            if (url.isNullOrEmpty()) return
+            userAgentReloads = 0
+            refreshDockStates()
+
+            view?.evaluateJavascript(PageGestureScripts.getDisableDoubleTapScript(), null)
+
+            if (url.startsWith(HomePage.BASE_URL)) {
+                lastUrl = HOME
+                // Anche la home è «l'ultima pagina»: toccandola, alla prossima apertura si riparte da lì (non dalla pagina di prima)
+                AppSettings.setWideLastWasHome(carContext, true)
+            } else {
+                // Arriva anche per una navigazione annullata, con il suo indirizzo: quella non è la
+                // pagina aperta
+                if (view?.url == url) {
+                    lastUrl = url
+                    saveUrl(url)
+                    scheduleLayoutCheck()
+                    applyPageFlags(force = true)
+                }
+
+                // Fix e script per sito (Spotify, YouTube, chat, viewport, ...)
+                view?.let {
+                    if (isDazn(url)) {
+                        it.evaluateJavascript(DaznManager.getClickInterceptorScript(), null)
+                    }
+                    // Velocità YouTube salvata lato Android, come nella Main
+                    if (url.contains("youtube.com", ignoreCase = true) &&
+                        !url.contains("music.youtube.com", ignoreCase = true)
+                    ) {
+                        val savedSpeed = AppSettings.getYouTubeSpeed(carContext)
+                        it.evaluateJavascript("localStorage.setItem('yt-custom-speed', '$savedSpeed');", null)
+                    }
+                    // Ricerca su Spotify: il testo si scrive nel campo (la pagina non lo prende dall'indirizzo)
+                    VoiceCommandRouter.consumeSearchFill(VoiceCommandRouter.Target.WIDE, url)?.let { (query, play) ->
+                        it.evaluateJavascript(SpotifyScripts.getFillSearchScript(query, play), null)
+                        com.orionweb.app.web.SpotifyTap.watch(it, { synthetic -> Unit })
+                        for (delay in longArrayOf(4000, 12000, 25000)) {
+                            it.postDelayed({
+                                it.evaluateJavascript(SpotifyScripts.SPOTIFY_STATE_SCRIPT) { state ->
+                                    Log.i("SpotifyFill", "after ${delay / 1000} s: $state")
+                                }
+                            }, delay)
+                        }
+                    }
+                    // Ricerca del comando vocale "metti …": parte il primo risultato
+                    if (VoiceCommandRouter.consumePlayFirstResult(VoiceCommandRouter.Target.WIDE, url)) {
+                        voiceAutoplay = true
+                        it.settings.mediaPlaybackRequiresUserGesture = false
+                        it.evaluateJavascript(YouTubeManager.getPlayFirstResultScript(), null)
+                    }
+                    continueResume(it, url)
+                    val favorite = favoriteFor(url)
+                    WebViewScriptRouter.routeAndInject(
+                        webView = it,
+                        urlString = url,
+                        isYouTubeAdBlockEnabled = AdBlockSettings.isYouTubeEnabled.value,
+                        forceMaxYouTubeQuality = AppSettings.forceMaxYouTubeQuality.value,
+                        youtubeQuality = AppSettings.youtubeQuality.value,
+                        autoplayMedia = AppSettings.autoplayMedia.value || voiceAutoplay,
+                        displayScale = favorite?.mobileZoom ?: WIDE_DISPLAY_SCALE,
+                        desktopScale = favorite?.desktopZoom ?: WIDE_DESKTOP_SCALE,
+                        isDesktopMode = needsDesktopForUrl(url),
+                        isTabActive = true
+                    )
+                }
+            }
+            sampleBackdrop(view)
+        }
+
+        override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
+            if (handler == null || error == null) {
+                handler?.cancel()
+                return
+            }
+            sslPrompts.onSslError(handler, error)
+        }
+
+        // Se il processo di rendering muore, ricrea la WebView sulla stessa pagina
+        override fun onRenderProcessGone(
+            view: WebView?,
+            detail: RenderProcessGoneDetail?
+        ): Boolean {
+            AppLog.e(TAG, "Render process gone (crash=${detail?.didCrash()})")
+            val now = SystemClock.uptimeMillis()
+            val recent = now - lastRenderCrash < 5000
+            lastRenderCrash = now
+            handler.post {
+                releaseVirtualDisplay()
+                if (!recent && surface?.isValid == true) {
+                    createVirtualDisplayAndPresentation()
+                }
+            }
+            return true
+        }
+    }
+}

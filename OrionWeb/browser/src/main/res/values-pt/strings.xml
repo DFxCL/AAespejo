@@ -7,8 +7,6 @@
     <string name="notification_text">Toque para parar</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">Abrir README</string>
-    <string name="open_readme_desc">Ler a documentação da aplicação no GitHub</string>
     <string name="change_language">Alterar idioma da aplicação</string>
     <string name="change_language_desc">Abrir as definições do sistema para alterar o idioma da aplicação</string>
     <string name="change_button">Alterar</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">Definições</string>
     <string name="back_button">Voltar</string>
-    <string name="theme_mode_label">Modo de tema da aplicação</string>
-    <string name="theme_mode_desc">Forçar estilo claro ou escuro no ecrã do automóvel</string>
     <string name="theme_force_label">Forçar modo de tema</string>
     <string name="theme_force_desc_on">Modo manual ativo</string>
     <string name="theme_force_desc_off">Seguir o tema do sistema automaticamente</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">Utilizar favorito como página inicial</string>
     <string name="auto_open_favorite_desc">Carregar automaticamente um favorito específico em vez do painel</string>
     <string name="selected_favorite_label">Favorito selecionado</string>
-    <string name="auto_open_none">Nenhum (Abrir painel)</string>
     <string name="autoplay_label">Reprodução automática de multimédia</string>
     <string name="autoplay_desc">Permitir que o áudio e o vídeo comecem imediatamente ao abrir separadores. Também retoma o que estava a tocar quando o carro volta a ligar.</string>
     <string name="weather_widget_label">Widget meteorológico na barra do leitor</string>
@@ -93,10 +88,8 @@
     <string name="persistent_nav_label">Botão de navegação persistente</string>
     <string name="persistent_nav_desc">Manter o botão de navegação sempre visível (desativar ocultação automática)</string>
     <string name="tab_bar_mode_label">Visibilidade da barra de separadores</string>
-    <string name="tab_bar_mode_off">Desativado</string>
     <string name="tab_bar_mode_auto">Ocultar automaticamente</string>
     <string name="tab_bar_mode_always">Sempre ativo</string>
-    <string name="tab_bar_mode_desc">Escolha se a barra de separadores horizontal deve ser ocultada ou fixa</string>
     <string name="tab_bar_enable_label">Barra de separadores</string>
     <string name="tab_bar_enable_desc">Ativar uma barra horizontal para separadores abertos diretamente acima do navegador</string>
     <string name="forward_button">Avançar</string>
@@ -105,7 +98,6 @@
     <string name="desktop_mode_label">Modo de ambiente de trabalho</string>
     <string name="desktop_zoom_label">Zoom de ambiente de trabalho: %d%%</string>
     <string name="mobile_zoom_label">Zoom móvel: %d%%</string>
-    <string name="mobile_zoom_desc">Ajustar o zoom das páginas web no modo móvel</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">Bloquear anúncios intrusivos e rastreadores</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -125,7 +117,6 @@
     <string name="media_player_disabled_hint">O reprodutor de mídia deve estar ativado para usar o widget de clima</string>
     <string name="force_english_desc">Utilizar sempre inglês independentemente do idioma do sistema</string>
     <string name="search_engine_label">Motor de pesquisa predefinido</string>
-    <string name="search_engine_desc">Escolher motor para pesquisa rápida</string>
     <string name="search_engine_custom_on">Motor personalizado ativo</string>
     <string name="search_engine_custom_off">Predefinido: Google</string>
     <string name="search_engine_selection_label">Selecionar motor:</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">Esta versão ou uma mais recente já está instalada</string>
     <string name="update_unreadable">Não foi possível ler a atualização baixada: tente novamente ou baixe-a na página de versões</string>
     <string name="update_ready_title">Atualização do OrionWeb pronta</string>
-    <string name="update_ready_text">Toque para instalar com o KingInstaller</string>
-    <string name="kinginstaller_not_found">KingInstaller não encontrado! Atualização cancelada para manter a visibilidade no Android Auto.</string>
+    <string name="update_ready_text">Toque para instalar</string>
 
-    <string name="settings_footer_github">Projeto GitHub</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">Atualizar tamanho da caché</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">Se gosta do projeto, pode pagar-me um café para apoiar as horas de sono perdidas a escrever este código e a discutir com o Gemini 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">Repor favoritos predefinidos</string>
-    <string name="reset_favorites_desc">Restaurar favoritos do ecrã inicial para os sites predefinidos originais</string>
-    <string name="add_missing_favorites_label">Carregar novos favoritos</string>
     <string name="add_missing_favorites_desc">Adicionar sites predefinidos em falta à sua lista atual sem a repor</string>
     <string name="reset_button">Repor</string>
     <string name="add_button">Adicionar</string>
@@ -250,8 +216,6 @@
     <string name="export_settings_label">Exportar definições e marcadores</string>
     <string name="export_settings_desc">Guarda num ficheiro os marcadores, as definições, as listas de TV, rádio e podcasts, os canais e estações favoritos, os podcasts seguidos, o AdBlock e as permissões dos sites. O ficheiro também contém os endereços e as palavras-passe das listas: guarde-o só para si.</string>
     <string name="export_button">Exportar</string>
-    <string name="import_settings_label">Importar definições e marcadores</string>
-    <string name="import_settings_desc">Restaurar marcadores e definições a partir de um ficheiro de cópia de segurança</string>
     <string name="import_button">Importar</string>
     <string name="backup_success">Cópia de segurança guardada.</string>
     <string name="backup_error">Falha na cópia de segurança.</string>
@@ -497,7 +461,6 @@
     <string name="podcast_rss_error">Feed inválido ou inacessível</string>
     <string name="podcast_opml_error">Não foi possível ler o ficheiro. Escolha um ficheiro OPML acessível.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">Outras apps</string>
     <string name="vapp_tile_label">App do telemóvel</string>
     <string name="apps_title">Outras apps</string>
     <string name="apps_search">Pesquisar apps</string>
@@ -517,8 +480,6 @@
     <string name="vapp_keyboard">Teclado</string>
     <string name="vapp_standby_now">Escurecer o ecrã do telemóvel</string>
     <string name="vapp_close">Fechar a app</string>
-    <string name="vapp_sidebar_show">Mostrar a barra</string>
-    <string name="vapp_sidebar_hide">Ocultar a barra</string>
     <string name="dock_turn_off">Desativar a barra lateral (voltar ao menu redondo)</string>
     <string name="dock_more">Mais botões</string>
     <string name="vapp_phone_asleep">O telemóvel entrou em suspensão. Toque no ecrã do carro para o reativar.</string>
@@ -575,8 +536,6 @@
     <string name="vapp_mirror_waiting_consent">Autorize a partilha de ecrã no telemóvel e mantenha o ecrã ligado</string>
     <string name="vapp_mirror_rotate">Rodar</string>
     <string name="vapp_mirror_recents">Apps recentes</string>
-    <string name="vapp_mirror_brightness_down">Diminuir o brilho</string>
-    <string name="vapp_mirror_brightness_up">Aumentar o brilho</string>
     <string name="vapp_mirror_brightness">Brilho</string>
     <string name="vapp_mirror_overlay_label">Mostrar sobre outras apps (escurecimento automático)</string>
     <string name="vapp_mirror_overlay_desc">Permite que o mirroring baixe sozinho o brilho real do telemóvel ao fim de um tempo sem toques, e o traga logo de volta ao primeiro toque.</string>
@@ -666,8 +625,6 @@
     <string name="phone_access_off">O acesso às notificações ainda não está permitido</string>
     <string name="phone_hide_text_label">Ocultar o texto das mensagens</string>
     <string name="phone_hide_text_desc">Na página só se vê quem escreveu, não o quê: útil com passageiros no carro. A leitura em voz alta também fica desligada.</string>
-    <string name="favorite_default_name_14">Mensagens</string>
-    <string name="favorite_default_name_15">Telefone</string>
     <string name="phone_calls_no_permission">Para atender e ligar o OrionWeb precisa de permissões: toque em «Permitir chamadas» em Definições > Telefone e mensagens, no telemóvel.</string>
     <string name="phone_calls_incoming">Chamada a receber</string>
     <string name="phone_calls_in_progress">Em chamada</string>
@@ -907,8 +864,6 @@
     <string name="settings_category_direct_advanced">Avançado e testes</string>
     <string name="direct_advanced_intro">Aqui não é preciso nada para usar o modo direto: é para quando algo falha, ou para testar sem carro.</string>
     <string name="direct_intro">O OrionWeb toma o lugar do Android Auto e fala sozinho com o carro, sem os limites dele. Experimental: não funciona em todos os carros. Ative e siga os três passos.</string>
-    <string name="direct_step_cert">1. Certificado</string>
-    <string name="direct_step_cert_desc">Muitos carros só aceitam um telemóvel com o certificado do Android Auto. Baixa-se uma vez.</string>
     <string name="direct_step_perm">1. Permissões</string>
     <string name="direct_step_perm_desc">Conceda o que o OrionWeb pede: Bluetooth e dispositivos próximos.</string>
     <string name="direct_step_car">2. O seu carro</string>

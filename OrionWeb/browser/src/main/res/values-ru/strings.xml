@@ -7,8 +7,6 @@
     <string name="notification_text">Нажмите, чтобы остановить</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">Открыть README</string>
-    <string name="open_readme_desc">Документация приложения на GitHub</string>
     <string name="change_language">Изменить язык приложения</string>
     <string name="change_language_desc">Открыть системные настройки языка приложения</string>
     <string name="change_button">Изменить</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">Настройки</string>
     <string name="back_button">Назад</string>
-    <string name="theme_mode_label">Режим темы приложения</string>
-    <string name="theme_mode_desc">Принудительно включить светлый или темный стиль на экране авто</string>
     <string name="theme_force_label">Принудительный режим темы</string>
     <string name="theme_force_desc_on">Ручной режим активен</string>
     <string name="theme_force_desc_off">Автоматически следовать системной теме</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">Избранное как стартовая страница</string>
     <string name="auto_open_favorite_desc">Автоматически загружать определенный сайт вместо панели</string>
     <string name="selected_favorite_label">Выбранное избранное</string>
-    <string name="auto_open_none">Нет (открывать панель)</string>
     <string name="autoplay_label">Автовоспроизведение медиа</string>
     <string name="autoplay_desc">Разрешить автоматический запуск аудио и видео при открытии вкладок. Также возобновляет воспроизведение при повторном подключении к автомобилю.</string>
     <string name="weather_widget_label">Виджет погоды в панели плеера</string>
@@ -98,10 +93,8 @@
     <string name="persistent_nav_label">Постоянная кнопка навигации</string>
     <string name="persistent_nav_desc">Держать кнопку навигации всегда видимой (отключить автоскрытие)</string>
     <string name="tab_bar_mode_label">Видимость панели вкладок</string>
-    <string name="tab_bar_mode_off">Выкл</string>
     <string name="tab_bar_mode_auto">Автоскрытие</string>
     <string name="tab_bar_mode_always">Всегда вкл</string>
-    <string name="tab_bar_mode_desc">Выберите, должна ли панель вкладок скрываться или быть фиксированной</string>
     <string name="tab_bar_enable_label">Панель вкладок</string>
     <string name="tab_bar_enable_desc">Включить горизонтальную панель открытых вкладок прямо над браузером</string>
     <string name="forward_button">Вперед</string>
@@ -110,7 +103,6 @@
     <string name="desktop_mode_label">Режим ПК</string>
     <string name="desktop_zoom_label">Масштаб ПК: %d%%</string>
     <string name="mobile_zoom_label">Масштаб мобильный: %d%%</string>
-    <string name="mobile_zoom_desc">Настройка масштаба веб-страниц в мобильном режиме</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">Блокировка навязчивой рекламы и трекеров</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -125,7 +117,6 @@
     <string name="force_english_label">Принудительно английский язык</string>
     <string name="force_english_desc">Всегда использовать английский независимо от языка системы</string>
     <string name="search_engine_label">Поисковая система по умолчанию</string>
-    <string name="search_engine_desc">Выберите поисковик для быстрого поиска</string>
     <string name="search_engine_custom_on">Пользовательский поисковик активен</string>
     <string name="search_engine_custom_off">По умолчанию: Google</string>
     <string name="search_engine_selection_label">Выберите поисковик:</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">Эта или более новая версия уже установлена</string>
     <string name="update_unreadable">Не удалось прочитать загруженное обновление: повторите попытку или скачайте его со страницы релизов</string>
     <string name="update_ready_title">Обновление OrionWeb готово</string>
-    <string name="update_ready_text">Нажмите, чтобы установить через KingInstaller</string>
-    <string name="kinginstaller_not_found">KingInstaller не найден! Обновление отменено для сохранения видимости в Android Auto.</string>
+    <string name="update_ready_text">Нажмите, чтобы установить</string>
 
-    <string name="settings_footer_github">Проект на GitHub</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">Обновить размер кэша</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">Если вам нравится проект, вы можете угостить меня кофе, чтобы поддержать часы потерянного сна за написанием этого кода и спорами с Gemini 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">Сбросить избранное по умолчанию</string>
-    <string name="reset_favorites_desc">Восстановить исходные сайты на главном экране</string>
-    <string name="add_missing_favorites_label">Загрузить новое избранное</string>
     <string name="add_missing_favorites_desc">Добавить недостающие сайты в текущий список без его сброса</string>
     <string name="reset_button">Сбросить</string>
     <string name="add_button">Добавить</string>
@@ -251,8 +217,6 @@
     <string name="export_settings_label">Экспорт настроек и закладок</string>
     <string name="export_settings_desc">Сохраняет в файл закладки, настройки, списки ТВ, радио и подкастов, избранные каналы и станции, подписки на подкасты, AdBlock и разрешения сайтов. В файле также есть адреса и пароли списков: не передавайте его другим.</string>
     <string name="export_button">Экспорт</string>
-    <string name="import_settings_label">Импорт настроек и закладок</string>
-    <string name="import_settings_desc">Восстановить закладки и настройки из файла резервной копии</string>
     <string name="import_button">Импорт</string>
     <string name="backup_success">Резервная копия сохранена.</string>
     <string name="backup_error">Ошибка резервного копирования.</string>
@@ -498,7 +462,6 @@
     <string name="podcast_rss_error">Лента недействительна или недоступна</string>
     <string name="podcast_opml_error">Не удалось прочитать файл. Выберите доступный файл OPML.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">Другие приложения</string>
     <string name="vapp_tile_label">Приложение телефона</string>
     <string name="apps_title">Другие приложения</string>
     <string name="apps_search">Найти приложение</string>
@@ -518,8 +481,6 @@
     <string name="vapp_keyboard">Клавиатура</string>
     <string name="vapp_standby_now">Погасить экран телефона</string>
     <string name="vapp_close">Закрыть приложение</string>
-    <string name="vapp_sidebar_show">Показать панель</string>
-    <string name="vapp_sidebar_hide">Скрыть панель</string>
     <string name="dock_turn_off">Выключить боковую панель (вернуться к круглому меню)</string>
     <string name="dock_more">Другие кнопки</string>
     <string name="vapp_phone_asleep">Телефон перешёл в спящий режим. Коснитесь экрана автомобиля, чтобы разбудить его.</string>
@@ -576,8 +537,6 @@
     <string name="vapp_mirror_waiting_consent">Разрешите показ экрана на телефоне и не выключайте экран</string>
     <string name="vapp_mirror_rotate">Повернуть</string>
     <string name="vapp_mirror_recents">Недавние приложения</string>
-    <string name="vapp_mirror_brightness_down">Уменьшить яркость</string>
-    <string name="vapp_mirror_brightness_up">Увеличить яркость</string>
     <string name="vapp_mirror_brightness">Яркость</string>
     <string name="vapp_mirror_overlay_label">Отображение поверх других приложений (автоматическое затемнение)</string>
     <string name="vapp_mirror_overlay_desc">Позволяет дублированию экрана самому приглушать настоящую яркость телефона после паузы без касаний и сразу возвращать её при первом касании.</string>
@@ -667,8 +626,6 @@
     <string name="phone_access_off">Доступ к уведомлениям ещё не разрешён</string>
     <string name="phone_hide_text_label">Скрывать текст сообщений</string>
     <string name="phone_hide_text_desc">На странице видно только, кто написал, но не что: удобно с пассажирами. Чтение вслух тоже отключено.</string>
-    <string name="favorite_default_name_14">Сообщения</string>
-    <string name="favorite_default_name_15">Телефон</string>
     <string name="phone_calls_no_permission">Чтобы отвечать на звонки и звонить, OrionWeb нужны разрешения: нажмите «Разрешить звонки» на телефоне в Настройки > Телефон и сообщения.</string>
     <string name="phone_calls_incoming">Входящий звонок</string>
     <string name="phone_calls_in_progress">Идёт разговор</string>
@@ -910,8 +867,6 @@
     <string name="settings_category_direct_advanced">Дополнительно и проверки</string>
     <string name="direct_advanced_intro">Для работы прямого режима здесь ничего не нужно: это на случай проблем или для проверки без машины.</string>
     <string name="direct_intro">OrionWeb заменяет Android Auto и сам общается с машиной, без его ограничений. Эксперимент: работает не во всех машинах. Включите и пройдите три шага.</string>
-    <string name="direct_step_cert">1. Сертификат</string>
-    <string name="direct_step_cert_desc">Многие машины принимают только телефон с сертификатом Android Auto. Скачивается один раз.</string>
     <string name="direct_step_perm">1. Разрешения</string>
     <string name="direct_step_perm_desc">Разрешите то, что просит OrionWeb: Bluetooth и устройства поблизости.</string>
     <string name="direct_step_car">2. Ваша машина</string>

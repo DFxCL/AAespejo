@@ -7,8 +7,6 @@
     <string name="notification_text">रोकने के लिए टैップ करें</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">README खोलें</string>
-    <string name="open_readme_desc">GitHub पर ऐप का दस्तावेज़ पढ़ें</string>
     <string name="change_language">ऐप की भाषा बदलें</string>
     <string name="change_language_desc">ऐप की भाषा बदलने के लिए सिस्टम सेटिंग्स खोलें</string>
     <string name="change_button">बदलें</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">सेटिंग्स</string>
     <string name="back_button">पीछे</string>
-    <string name="theme_mode_label">ऐप थीम मोड</string>
-    <string name="theme_mode_desc">कार डिस्प्ले पर हल्की या डार्क शैली लागू करें</string>
     <string name="theme_force_label">थीम मोड लागू करें</string>
     <string name="theme_force_desc_on">मैनुअल मोड सक्रिय</string>
     <string name="theme_force_desc_off">सिस्टम थीम का स्वचालित रूप से पालन करें</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">स्टार्टअप पृष्ठ के रूप में पसंदीदा का उपयोग करें</string>
     <string name="auto_open_favorite_desc">डैशबोर्ड के बजाय स्वचालित रूप से एक विशिष्ट पसंदीदा लोड करें</string>
     <string name="selected_favorite_label">चयनित पसंदीदा</string>
-    <string name="auto_open_none">कोई नहीं (डैशबोर्ड खोलें)</string>
     <string name="autoplay_label">मीडिया स्वतः चलाएं</string>
     <string name="autoplay_desc">टैब खोलते ही ऑडियो और वीडियो तुरंत शुरू होने दें। कार दोबारा जुड़ने पर जो चल रहा था उसे भी फिर से शुरू करता है।</string>
     <string name="weather_widget_label">प्लेयर बार में मौसम विजेट</string>
@@ -98,10 +93,8 @@
     <string name="persistent_nav_label">स्थिर नेविगेशन बटन</string>
     <string name="persistent_nav_desc">नेविगेशन बटन को हमेशा दिखाई देने वाला रखें (ऑटो-छिपाना अक्षम करें)</string>
     <string name="tab_bar_mode_label">टैब बार दृश्यता</string>
-    <string name="tab_bar_mode_off">बंद</string>
     <string name="tab_bar_mode_auto">स्वतः-छिपाएं</string>
     <string name="tab_bar_mode_always">हमेशा चालू</string>
-    <string name="tab_bar_mode_desc">चुनें कि क्षैतिज टैब बार छिपा होना चाहिए या तय</string>
     <string name="tab_bar_enable_label">टैब बार</string>
     <string name="tab_bar_enable_desc">ब्राउज़र के ठीक ऊपर खुले टैब के लिए क्षैतिज बार सक्षम करें</string>
     <string name="forward_button">आगे</string>
@@ -110,7 +103,6 @@
     <string name="desktop_mode_label">डेस्कटॉप मोड</string>
     <string name="desktop_zoom_label">डेस्कटॉप ज़ूम: %d%%</string>
     <string name="mobile_zoom_label">मोबाइल ज़ूम: %d%%</string>
-    <string name="mobile_zoom_desc">मोबाइल मोड में वेब पेजों का ज़ूम समायोजित करें</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">घुसपैठिए विज्ञापनों और ट्रैकर्स को ब्लॉक करें</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -125,7 +117,6 @@
     <string name="force_english_label">अंग्रेजी भाषा लागू करें</string>
     <string name="force_english_desc">सिस्टम भाषा की परवाह किए बिना हमेशा अंग्रेजी का उपयोग करें</string>
     <string name="search_engine_label">डिफ़ॉल्ट खोज इंजन</string>
-    <string name="search_engine_desc">त्वरित खोज के लिए इंजन चुनें</string>
     <string name="search_engine_custom_on">कस्टम इंजन सक्रिय</string>
     <string name="search_engine_custom_off">डिफ़ॉल्ट: Google</string>
     <string name="search_engine_selection_label">इंजन चुनें:</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">यह या इससे नया संस्करण पहले से इंस्टॉल है</string>
     <string name="update_unreadable">डाउनलोड किया गया अपडेट पढ़ा नहीं जा सका: फिर से कोशिश करें या इसे रिलीज़ पेज से डाउनलोड करें</string>
     <string name="update_ready_title">OrionWeb अपडेट तैयार है</string>
-    <string name="update_ready_text">KingInstaller से इंस्टॉल करने के लिए छुएं</string>
-    <string name="kinginstaller_not_found">KingInstaller नहीं मिला! एंड्रॉइड ऑटो दृश्यता बनाए रखने के लिए अपडेट रद्द किया गया।</string>
+    <string name="update_ready_text">इंस्टॉल करने के लिए छुएं</string>
 
-    <string name="settings_footer_github">GitHub प्रोजेक्ट</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">कैश आकार ताज़ा करें</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">यदि आपको प्रोजेक्ट पसंद है, तो आप इस कोड को लिखने और Gemini के साथ बहस करने में खोई हुई नींद के घंटों का समर्थन करने के लिए मुझे एक कॉफी खरीद सकते हैं 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">डिफ़ॉल्ट पसंदीदा रीसेट करें</string>
-    <string name="reset_favorites_desc">होम स्क्रीन पसंदीदा को मूल डिफ़ॉल्ट साइटों पर पुनर्स्थापित करें</string>
-    <string name="add_missing_favorites_label">नए पसंदीदा लोड करें</string>
     <string name="add_missing_favorites_desc">अपनी वर्तमान सूची को रीसेट किए बिना उसमें छूटी हुई डिफ़ॉल्ट साइटें जोड़ें</string>
     <string name="reset_button">रीसेट</string>
     <string name="add_button">जोड़ें</string>
@@ -249,8 +215,6 @@
     <string name="export_settings_label">सेटिंग्स और बुकमार्क निर्यात करें</string>
     <string name="export_settings_desc">बुकमार्क, सेटिंग्स, टीवी, रेडियो और पॉडकास्ट की सूचियाँ, पसंदीदा चैनल और स्टेशन, फ़ॉलो किए गए पॉडकास्ट, AdBlock और साइटों की अनुमतियाँ एक फ़ाइल में सहेजता है। फ़ाइल में सूचियों के पते और पासवर्ड भी होते हैं: इसे किसी के साथ साझा न करें।</string>
     <string name="export_button">निर्यात</string>
-    <string name="import_settings_label">सेटिंग्स और बुकमार्क आयात करें</string>
-    <string name="import_settings_desc">बैकअप फ़ाइल से बुकमार्क और सेटिंग्स पुनर्स्थापित करें</string>
     <string name="import_button">आयात</string>
     <string name="backup_success">बैकअप सहेजा गया।</string>
     <string name="backup_error">बैकअप विफल।</string>
@@ -496,7 +460,6 @@
     <string name="podcast_rss_error">फ़ीड अमान्य है या उपलब्ध नहीं है</string>
     <string name="podcast_opml_error">फ़ाइल पढ़ी नहीं जा सकी। पहुँच योग्य OPML फ़ाइल चुनें।</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">अन्य ऐप्स</string>
     <string name="vapp_tile_label">फ़ोन का ऐप</string>
     <string name="apps_title">अन्य ऐप्स</string>
     <string name="apps_search">ऐप खोजें</string>
@@ -516,8 +479,6 @@
     <string name="vapp_keyboard">कीबोर्ड</string>
     <string name="vapp_standby_now">फ़ोन की स्क्रीन मंद करें</string>
     <string name="vapp_close">ऐप बंद करें</string>
-    <string name="vapp_sidebar_show">पट्टी दिखाएँ</string>
-    <string name="vapp_sidebar_hide">पट्टी छिपाएँ</string>
     <string name="dock_turn_off">साइडबार बंद करें (गोल मेनू पर वापस)</string>
     <string name="dock_more">और बटन</string>
     <string name="vapp_phone_asleep">फ़ोन स्लीप मोड में चला गया है। उसे जगाने के लिए कार की स्क्रीन को छुएँ।</string>
@@ -574,8 +535,6 @@
     <string name="vapp_mirror_waiting_consent">फ़ोन पर स्क्रीन शेयर करने की अनुमति दें और स्क्रीन चालू रखें</string>
     <string name="vapp_mirror_rotate">घुमाएँ</string>
     <string name="vapp_mirror_recents">हाल की ऐप्स</string>
-    <string name="vapp_mirror_brightness_down">चमक घटाएँ</string>
-    <string name="vapp_mirror_brightness_up">चमक बढ़ाएँ</string>
     <string name="vapp_mirror_brightness">चमक</string>
     <string name="vapp_mirror_overlay_label">अन्य ऐप्स के ऊपर दिखाएं (अपने-आप मंद होना)</string>
     <string name="vapp_mirror_overlay_desc">मिररिंग को कुछ देर तक कोई तोच न होने पर फ़ोन की असली स्क्रीन अपने-आप मंद करने देता है, और पहले तोच पर तुरंत वापस लौटाता है।</string>
@@ -665,8 +624,6 @@
     <string name="phone_access_off">नोटिफ़िकेशन की पहुँच अभी नहीं मिली</string>
     <string name="phone_hide_text_label">संदेशों का टेक्स्ट छिपाएँ</string>
     <string name="phone_hide_text_desc">पेज पर केवल यह दिखता है कि किसने लिखा, क्या लिखा नहीं: कार में यात्रियों के साथ उपयोगी। ज़ोर से पढ़ना भी बंद रहता है।</string>
-    <string name="favorite_default_name_14">संदेश</string>
-    <string name="favorite_default_name_15">फ़ोन</string>
     <string name="phone_calls_no_permission">कॉल उठाने और करने के लिए OrionWeb को अनुमतियाँ चाहिए: फ़ोन पर सेटिंग्स > फ़ोन और संदेश में «कॉल की अनुमति दें» दबाएँ।</string>
     <string name="phone_calls_incoming">आने वाली कॉल</string>
     <string name="phone_calls_in_progress">कॉल पर</string>
@@ -906,8 +863,6 @@
     <string name="settings_category_direct_advanced">उन्नत और परीक्षण</string>
     <string name="direct_advanced_intro">डायरेक्ट मोड के लिए यहाँ कुछ नहीं चाहिए: यह तब के लिए है जब कुछ ठीक न चले, या बिना कार के आज़माना हो।</string>
     <string name="direct_intro">OrionWeb, Android Auto की जगह लेता है और उसकी सीमाओं के बिना खुद कार से बात करता है। प्रायोगिक: हर कार में काम नहीं करता। चालू करें और तीन चरण पूरे करें।</string>
-    <string name="direct_step_cert">1. प्रमाणपत्र</string>
-    <string name="direct_step_cert_desc">कई कारें सिर्फ़ Android Auto के प्रमाणपत्र वाला फ़ोन स्वीकार करती हैं। एक बार डाउनलोड करें।</string>
     <string name="direct_step_perm">1. अनुमतियाँ</string>
     <string name="direct_step_perm_desc">OrionWeb जो माँगे वह दें: ब्लूटूथ और आस-पास के डिवाइस।</string>
     <string name="direct_step_car">2. आपकी कार</string>

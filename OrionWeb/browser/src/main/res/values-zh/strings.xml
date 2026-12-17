@@ -7,8 +7,6 @@
     <string name="notification_text">点击停止</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">打开 README</string>
-    <string name="open_readme_desc">在 GitHub 上阅读应用文档</string>
     <string name="change_language">更改应用语言</string>
     <string name="change_language_desc">打开系统语言设置以更改应用语言</string>
     <string name="change_button">更改</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">设置</string>
     <string name="back_button">返回</string>
-    <string name="theme_mode_label">应用主题模式</string>
-    <string name="theme_mode_desc">在车载屏幕上强制使用深色或浅色风格</string>
     <string name="theme_force_label">强制主题模式</string>
     <string name="theme_force_desc_on">手动模式已启用</string>
     <string name="theme_force_desc_off">自动跟随系统主题</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">使用收藏作为启动页</string>
     <string name="auto_open_favorite_desc">自动加载指定的收藏而不是仪表盘</string>
     <string name="selected_favorite_label">选定的收藏</string>
-    <string name="auto_open_none">无 (打开仪表盘)</string>
     <string name="autoplay_label">媒体自动播放</string>
     <string name="autoplay_desc">允许打开标签页时立即开始播放音视频。汽车重新连接时也会继续播放之前的内容。</string>
     <string name="weather_widget_label">播放栏天气小部件</string>
@@ -98,10 +93,8 @@
     <string name="persistent_nav_label">常驻导航按钮</string>
     <string name="persistent_nav_desc">保持导航按钮始终可见（禁用自动隐藏）</string>
     <string name="tab_bar_mode_label">标签栏可见性</string>
-    <string name="tab_bar_mode_off">关闭</string>
     <string name="tab_bar_mode_auto">自动隐藏</string>
     <string name="tab_bar_mode_always">始终显示</string>
-    <string name="tab_bar_mode_desc">选择水平标签栏应隐藏还是固定</string>
     <string name="tab_bar_enable_label">标签栏</string>
     <string name="tab_bar_enable_desc">在浏览器正上方启用打开标签页的水平栏</string>
     <string name="forward_button">前进</string>
@@ -110,7 +103,6 @@
     <string name="desktop_mode_label">桌面模式</string>
     <string name="desktop_zoom_label">桌面缩放：%d%%</string>
     <string name="mobile_zoom_label">移动端缩放：%d%%</string>
-    <string name="mobile_zoom_desc">调整移动模式下网页的缩放比例</string>
     <string name="adblock_label">AdBlock 广告拦截</string>
     <string name="adblock_desc">拦截干扰性广告和追踪器</string>
     <string name="adblock_youtube_label">YouTube 广告拦截与加速</string>
@@ -125,7 +117,6 @@
     <string name="force_english_label">强制英语</string>
     <string name="force_english_desc">无论系统语言如何，始终使用英语</string>
     <string name="search_engine_label">默认搜索引擎</string>
-    <string name="search_engine_desc">选择快速搜索的引擎</string>
     <string name="search_engine_custom_on">自定义搜索引擎已启用</string>
     <string name="search_engine_custom_off">默认：Google</string>
     <string name="search_engine_selection_label">选择搜索引擎：</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">已安装此版本或更新的版本</string>
     <string name="update_unreadable">无法读取已下载的更新：请重试，或从发布页面下载</string>
     <string name="update_ready_title">OrionWeb 更新已就绪</string>
-    <string name="update_ready_text">点按即可用 KingInstaller 安装</string>
-    <string name="kinginstaller_not_found">未找到 KingInstaller！已取消更新以保持在 Android Auto 中的可见性。</string>
+    <string name="update_ready_text">点按即可安装</string>
 
-    <string name="settings_footer_github">GitHub 项目</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">刷新缓存大小</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">如果您喜欢这个项目，可以请我喝杯咖啡，支持我编写此代码和与 Gemini 争论所失去的睡眠时间 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">重置默认收藏</string>
-    <string name="reset_favorites_desc">将主屏幕收藏恢复为最初的默认网站</string>
-    <string name="add_missing_favorites_label">加载新收藏</string>
     <string name="add_missing_favorites_desc">将缺少的默认网站添加到当前列表，而不重置它</string>
     <string name="reset_button">重置</string>
     <string name="add_button">添加</string>
@@ -248,8 +214,6 @@
     <string name="export_settings_label">导出设置与书签</string>
     <string name="export_settings_desc">将书签、设置、电视/广播/播客列表、收藏的频道和电台、关注的播客、AdBlock 和网站权限保存到一个文件中。该文件还包含列表的地址和密码：请勿外传。</string>
     <string name="export_button">导出</string>
-    <string name="import_settings_label">导入设置与书签</string>
-    <string name="import_settings_desc">从备份文件恢复书签和设置</string>
     <string name="import_button">导入</string>
     <string name="backup_success">备份已保存。</string>
     <string name="backup_error">备份失败。</string>
@@ -495,7 +459,6 @@
     <string name="podcast_rss_error">订阅源无效或无法访问</string>
     <string name="podcast_opml_error">无法读取文件。请选择可访问的 OPML 文件。</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">更多应用</string>
     <string name="vapp_tile_label">手机应用</string>
     <string name="apps_title">更多应用</string>
     <string name="apps_search">搜索应用</string>
@@ -515,8 +478,6 @@
     <string name="vapp_keyboard">键盘</string>
     <string name="vapp_standby_now">调暗手机屏幕</string>
     <string name="vapp_close">关闭应用</string>
-    <string name="vapp_sidebar_show">显示侧栏</string>
-    <string name="vapp_sidebar_hide">隐藏侧栏</string>
     <string name="dock_turn_off">关闭侧边栏（返回圆形菜单）</string>
     <string name="dock_more">更多按钮</string>
     <string name="vapp_phone_asleep">手机已进入休眠。点按车机屏幕即可唤醒。</string>
@@ -573,8 +534,6 @@
     <string name="vapp_mirror_waiting_consent">请在手机上允许共享屏幕，并保持屏幕开启</string>
     <string name="vapp_mirror_rotate">旋转</string>
     <string name="vapp_mirror_recents">最近任务</string>
-    <string name="vapp_mirror_brightness_down">降低亮度</string>
-    <string name="vapp_mirror_brightness_up">提高亮度</string>
     <string name="vapp_mirror_brightness">亮度</string>
     <string name="vapp_mirror_overlay_label">显示在其他应用上层（自动调暗）</string>
     <string name="vapp_mirror_overlay_desc">让镜像在一段时间没有触摸后自动调暗手机的真实屏幕亮度，并在第一次触摸时立刻恢复。</string>
@@ -664,8 +623,6 @@
     <string name="phone_access_off">尚未允许访问通知</string>
     <string name="phone_hide_text_label">隐藏消息内容</string>
     <string name="phone_hide_text_desc">页面只显示是谁发的，不显示内容：车里有乘客时很有用。朗读也会关闭。</string>
-    <string name="favorite_default_name_14">消息</string>
-    <string name="favorite_default_name_15">电话</string>
     <string name="phone_calls_no_permission">要接听和拨打电话，OrionWeb 需要权限：请在手机的“设置 > 电话和消息”中点“允许通话”。</string>
     <string name="phone_calls_incoming">来电</string>
     <string name="phone_calls_in_progress">通话中</string>
@@ -905,8 +862,6 @@
     <string name="settings_category_direct_advanced">高级与测试</string>
     <string name="direct_advanced_intro">使用直连模式不需要这里的任何设置：用于出问题时，或没有汽车时测试。</string>
     <string name="direct_intro">OrionWeb 代替 Android Auto 直接与汽车通信，没有 Android Auto 的限制。实验功能：并非所有汽车都能用。开启后按三个步骤操作。</string>
-    <string name="direct_step_cert">1. 证书</string>
-    <string name="direct_step_cert_desc">很多汽车只接受带 Android Auto 证书的手机。下载一次即可。</string>
     <string name="direct_step_perm">1. 权限</string>
     <string name="direct_step_perm_desc">授予 OrionWeb 请求的权限：蓝牙和附近设备。</string>
     <string name="direct_step_car">2. 你的汽车</string>

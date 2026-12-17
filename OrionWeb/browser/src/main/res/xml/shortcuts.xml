@@ -10,8 +10,8 @@
         android:shortcutLongLabel="@string/bt_input_label">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.fcaronte.aabrowser.BtInputActivity"
-            android:targetPackage="com.fcaronte.aabrowser" />
+            android:targetClass="com.orionweb.app.BtInputActivity"
+            android:targetPackage="com.orionweb.app" />
     </shortcut>
     <shortcut
         android:shortcutId="direct_connect"
@@ -21,8 +21,8 @@
         android:shortcutLongLabel="@string/direct_connect_shortcut_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.fcaronte.aabrowser.direct.DirectConnectActivity"
-            android:targetPackage="com.fcaronte.aabrowser" />
+            android:targetClass="com.orionweb.app.direct.DirectConnectActivity"
+            android:targetPackage="com.orionweb.app" />
     </shortcut>
     <shortcut
         android:shortcutId="open_settings"
@@ -32,9 +32,9 @@
         android:shortcutLongLabel="@string/settings_shortcut_long">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetClass="com.fcaronte.aabrowser.MainActivity"
-            android:targetPackage="com.fcaronte.aabrowser">
-            <extra android:name="com.fcaronte.aabrowser.OPEN_SETTINGS" android:value="true" />
+            android:targetClass="com.orionweb.app.MainActivity"
+            android:targetPackage="com.orionweb.app">
+            <extra android:name="com.orionweb.app.OPEN_SETTINGS" android:value="true" />
         </intent>
     </shortcut>
 </shortcuts>

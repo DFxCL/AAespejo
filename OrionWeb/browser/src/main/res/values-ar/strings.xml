@@ -7,8 +7,6 @@
     <string name="notification_text">انقر للإيقاف</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">فتح README</string>
-    <string name="open_readme_desc">اقرأ وثائق التطبيق على GitHub</string>
     <string name="change_language">تغيير لغة التطبيق</string>
     <string name="change_language_desc">افتح إعدادات النظام لتغيير لغة التطبيق</string>
     <string name="change_button">تغيير</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">الإعدادات</string>
     <string name="back_button">رجوع</string>
-    <string name="theme_mode_label">وضع سمة التطبيق</string>
-    <string name="theme_mode_desc">فرض النمط الفاتح أو الداكن على شاشة السيارة</string>
     <string name="theme_force_label">فرض وضع السمة</string>
     <string name="theme_force_desc_on">الوضع اليدوي نشط</string>
     <string name="theme_force_desc_off">اتباع سمة النظام تلقائياً</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">استخدام المفضلة كصفحة بدء</string>
     <string name="auto_open_favorite_desc">تحميل مفضلة محددة تلقائياً بدلاً من لوحة التحكم</string>
     <string name="selected_favorite_label">المفضلة المحددة</string>
-    <string name="auto_open_none">بلا (فتح لوحة التحكم)</string>
     <string name="autoplay_label">تشغيل الوسائط تلقائياً</string>
     <string name="autoplay_desc">السماح بتشغيل الصوت والفيديو فوراً عند فتح علامات التبويب. يستأنف أيضًا ما كان يُشغَّل عند إعادة اتصال السيارة.</string>
     <string name="weather_widget_label">أداة الطقس في شريط المشغل</string>
@@ -98,10 +93,8 @@
     <string name="persistent_nav_label">زر التنقل الدائم</string>
     <string name="persistent_nav_desc">إبقاء زر التنقل مرئياً دائماً (تعطيل الإخفاء التلقائي)</string>
     <string name="tab_bar_mode_label">رؤية شريط علامات التبويب</string>
-    <string name="tab_bar_mode_off">إيقاف</string>
     <string name="tab_bar_mode_auto">إخفاء تلقائي</string>
     <string name="tab_bar_mode_always">دائم التشغيل</string>
-    <string name="tab_bar_mode_desc">اختر ما إذا كان شريط علامات التبويب الأفقي مخفياً أو مثبتاً</string>
     <string name="tab_bar_enable_label">شريط علامات التبويب</string>
     <string name="tab_bar_enable_desc">تمكين شريط أفقي لعلامات التبويب المفتوحة مباشرة فوق المتصفح</string>
     <string name="forward_button">إمام</string>
@@ -110,7 +103,6 @@
     <string name="desktop_mode_label">وضع سطح المكتب</string>
     <string name="desktop_zoom_label">تكبير سطح المكتب: %d%%</string>
     <string name="mobile_zoom_label">تكبير الهاتف: %d%%</string>
-    <string name="mobile_zoom_desc">ضبط تكبير صفحات الويب في وضع الهواتف</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">حظر الإعلانات المزعجة والمتعقبات</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -125,7 +117,6 @@
     <string name="force_english_label">فرض اللغة الإنجليزية</string>
     <string name="force_english_desc">استخدام اللغة الإنجليزية دائماً بغض النظر عن لغة النظام</string>
     <string name="search_engine_label">محرك البحث الافتراضي</string>
-    <string name="search_engine_desc">اختر محرك البحث السريع</string>
     <string name="search_engine_custom_on">المحرك المخصص نشط</string>
     <string name="search_engine_custom_off">الافتراضي: Google</string>
     <string name="search_engine_selection_label">اختر المحرك:</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">هذا الإصدار أو إصدار أحدث مثبت بالفعل</string>
     <string name="update_unreadable">تعذر قراءة التحديث الذي تم تنزيله: أعد المحاولة أو نزّله من صفحة الإصدارات</string>
     <string name="update_ready_title">تحديث OrionWeb جاهز</string>
-    <string name="update_ready_text">المس للتثبيت باستخدام KingInstaller</string>
-    <string name="kinginstaller_not_found">لم يتم العثور على KingInstaller! تم إلغاء التحديث للحفاظ على ظهور التطبيق في Android Auto.</string>
+    <string name="update_ready_text">المس للتثبيت</string>
 
-    <string name="settings_footer_github">مشروع GitHub</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">تحديث حجم ذاكرة التخزين المؤقت</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">إذا أعجبك المشروع، يمكنك شراء قهوة لي لدعم ساعات النوم الضائعة في كتابة هذا الكود والجدال مع Gemini 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">إعادة تعيين المفضلة الافتراضية</string>
-    <string name="reset_favorites_desc">استعادة مفضلة الشاشة الرئيسية إلى مواقعها الافتراضية الأصلية</string>
-    <string name="add_missing_favorites_label">تحميل مفضلة جديدة</string>
     <string name="add_missing_favorites_desc">إضافة المواقع الافتراضية المفقودة إلى قائمتك الحالية دون إعادة تعيينها</string>
     <string name="reset_button">إعادة تعيين</string>
     <string name="add_button">إضافة</string>
@@ -253,8 +219,6 @@
     <string name="export_settings_label">تصدير الإعدادات والإشارات المرجعية</string>
     <string name="export_settings_desc">يحفظ في ملف الإشارات المرجعية والإعدادات وقوائم التلفزيون والراديو والبودكاست والقنوات والمحطات المفضلة والبودكاست المتابَعة وAdBlock وأذونات المواقع. يحتوي الملف أيضًا على عناوين القوائم وكلمات مرورها: احتفظ به لنفسك.</string>
     <string name="export_button">تصدير</string>
-    <string name="import_settings_label">استيراد الإعدادات والمراشح</string>
-    <string name="import_settings_desc">استعادة الإشارات المرجعية والإعدادات من ملف نسخ احتياطي</string>
     <string name="import_button">استيراد</string>
     <string name="backup_success">تم حفظ النسخة الاحتياطية.</string>
     <string name="backup_error">فشل النسخ الاحتياطي.</string>
@@ -500,7 +464,6 @@
     <string name="podcast_rss_error">الموجز غير صالح أو يتعذّر الوصول إليه</string>
     <string name="podcast_opml_error">تعذرت قراءة الملف. اختر ملف OPML يمكن الوصول إليه.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">تطبيقات أخرى</string>
     <string name="vapp_tile_label">تطبيق الهاتف</string>
     <string name="apps_title">تطبيقات أخرى</string>
     <string name="apps_search">ابحث عن تطبيق</string>
@@ -520,8 +483,6 @@
     <string name="vapp_keyboard">لوحة المفاتيح</string>
     <string name="vapp_standby_now">أعتم شاشة الهاتف</string>
     <string name="vapp_close">أغلق التطبيق</string>
-    <string name="vapp_sidebar_show">إظهار الشريط</string>
-    <string name="vapp_sidebar_hide">إخفاء الشريط</string>
     <string name="dock_turn_off">إيقاف الشريط الجانبي (العودة إلى القائمة الدائرية)</string>
     <string name="dock_more">أزرار أخرى</string>
     <string name="vapp_phone_asleep">دخل الهاتف في وضع السكون. المس شاشة السيارة لإيقاظه.</string>
@@ -578,8 +539,6 @@
     <string name="vapp_mirror_waiting_consent">اسمح بمشاركة الشاشة على الهاتف وأبقِ الشاشة مضاءة</string>
     <string name="vapp_mirror_rotate">تدوير</string>
     <string name="vapp_mirror_recents">التطبيقات الأخيرة</string>
-    <string name="vapp_mirror_brightness_down">خفض السطوع</string>
-    <string name="vapp_mirror_brightness_up">رفع السطوع</string>
     <string name="vapp_mirror_brightness">السطوع</string>
     <string name="vapp_mirror_overlay_label">العرض فوق التطبيقات الأخرى (تعتيم تلقائي)</string>
     <string name="vapp_mirror_overlay_desc">يتيح لاستنساخ الشاشة أن يخفض سطوع شاشة الهاتف الحقيقية بمفرده بعد فترة بدون لمس، ويعيده فورًا عند أول لمسة.</string>
@@ -669,8 +628,6 @@
     <string name="phone_access_off">الوصول إلى الإشعارات غير مسموح بعد</string>
     <string name="phone_hide_text_label">إخفاء نص الرسائل</string>
     <string name="phone_hide_text_desc">تظهر في الصفحة هوية المرسل فقط دون المحتوى: مفيد مع الركاب في السيارة. تتوقف القراءة بصوت عالٍ أيضًا.</string>
-    <string name="favorite_default_name_14">الرسائل</string>
-    <string name="favorite_default_name_15">الهاتف</string>
     <string name="phone_calls_no_permission">للرد على المكالمات والاتصال يحتاج OrionWeb إلى أذونات: اضغط «السماح بالمكالمات» على الهاتف من الإعدادات > الهاتف والرسائل.</string>
     <string name="phone_calls_incoming">مكالمة واردة</string>
     <string name="phone_calls_in_progress">في مكالمة</string>
@@ -914,8 +871,6 @@
     <string name="settings_category_direct_advanced">متقدم وتجارب</string>
     <string name="direct_advanced_intro">لا حاجة لشيء هنا لاستخدام الوضع المباشر: هذا لوقت حدوث خلل أو للتجربة بدون سيارة.</string>
     <string name="direct_intro">يحلّ OrionWeb محل Android Auto ويتحدث مع السيارة بنفسه دون قيوده. تجريبي: لا يعمل في كل السيارات. فعّله واتبع الخطوات الثلاث.</string>
-    <string name="direct_step_cert">1. الشهادة</string>
-    <string name="direct_step_cert_desc">كثير من السيارات لا تقبل إلا هاتفاً يحمل شهادة Android Auto. تُنزَّل مرة واحدة.</string>
     <string name="direct_step_perm">1. الأذونات</string>
     <string name="direct_step_perm_desc">اسمح بما يطلبه OrionWeb: البلوتوث والأجهزة القريبة.</string>
     <string name="direct_step_car">2. سيارتك</string>

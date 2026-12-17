@@ -15,5 +15,5 @@ GPL-3.0-or-later; le modifiche di AARE sono spiegate in `src/main/proto/NOTICE.m
 - Un aggiornamento dall'origine si fa copiando di nuovo la cartella, riapplicando le modifiche `// CarWeb:` e aggiornando il
   commit scritto qui.
 - Il modulo è Kotlin puro (JVM 17): niente Android qui dentro. Quello che serve ad Android (USB, MediaCodec, display, Shizuku)
-  sta nel pacchetto `com.fcaronte.aabrowser.direct` dell'app.
+  sta nel pacchetto `com.orionweb.app.direct` dell'app.
 - Si prova sul PC: `./gradlew :aap:test`; `./gradlew :aap:runPhoneSim` avvia un «telefono» da scrivania sulla porta TCP 5277.

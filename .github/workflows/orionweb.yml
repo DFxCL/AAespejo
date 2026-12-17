@@ -28,10 +28,30 @@ jobs:
       - name: Instalar plataforma Android
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" > /dev/null
 
+      # Llave de firma fija (opcional): si existen los secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS y KEY_PASSWORD,
+      # todas las versiones se firman igual y Android acepta instalarlas como actualización encima de la anterior.
+      - name: Preparar llave de firma
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/orionweb.keystore"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/orionweb.keystore" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Firmando con la llave fija"
+          else
+            echo "::warning::Sin llave fija: este APK no se podrá instalar como actualización encima de otro build"
+          fi
+
       - name: Compilar APK debug
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon -PbuildNumber=${{ github.run_number }}
 
       - name: Renombrar APK
         run: cp browser/build/outputs/apk/debug/OrionWeb-debug-v*.apk OrionWeb.apk
@@ -44,6 +64,6 @@ jobs:
       - name: Publicar release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: orionweb-${{ github.run_number }}
-          name: OrionWeb build ${{ github.run_number }}
+          tag_name: orionweb-1.0.${{ github.run_number }}
+          name: OrionWeb 1.0.${{ github.run_number }}
           files: OrionWeb/OrionWeb.apk

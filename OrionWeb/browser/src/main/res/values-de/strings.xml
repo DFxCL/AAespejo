@@ -7,8 +7,6 @@
     <string name="notification_text">Tippen zum Stoppen</string>
 
     <string name="service_name">OrionWeb Media</string>
-    <string name="open_readme">README öffnen</string>
-    <string name="open_readme_desc">Die App-Dokumentation auf GitHub lesen</string>
     <string name="change_language">App-Sprache ändern</string>
     <string name="change_language_desc">Systemeinstellungen öffnen, um die App-Sprache zu ändern</string>
     <string name="change_button">Ändern</string>
@@ -54,8 +52,6 @@
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
     <string name="back_button">Zurück</string>
-    <string name="theme_mode_label">App-Design-Modus</string>
-    <string name="theme_mode_desc">Hellen oder dunklen Stil auf dem Auto-Display erzwingen</string>
     <string name="theme_force_label">Design-Modus erzwingen</string>
     <string name="theme_force_desc_on">Manueller Modus aktiv</string>
     <string name="theme_force_desc_off">Systemdesign automatisch folgen</string>
@@ -67,7 +63,6 @@
     <string name="auto_open_favorite_label">Favorit als Startseite verwenden</string>
     <string name="auto_open_favorite_desc">Automatisch einen bestimmten Favoriten statt des Dashboards laden</string>
     <string name="selected_favorite_label">Ausgewählter Favorit</string>
-    <string name="auto_open_none">Keiner (Dashboard öffnen)</string>
     <string name="autoplay_label">Medien automatisch abspielen</string>
     <string name="autoplay_desc">Audio und Video beim Öffnen von Tabs sofort starten lassen. Setzt außerdem die Wiedergabe fort, wenn sich das Auto erneut verbindet.</string>
     <string name="weather_widget_label">Wetter-Widget in der Player-Leiste</string>
@@ -98,10 +93,8 @@
     <string name="persistent_nav_label">Dauerhafte Navigationsschaltfläche</string>
     <string name="persistent_nav_desc">Navigationsschaltfläche immer sichtbar halten (Autom. Ausblenden deaktivieren)</string>
     <string name="tab_bar_mode_label">Tab-Leisten-Sichtbarkeit</string>
-    <string name="tab_bar_mode_off">Aus</string>
     <string name="tab_bar_mode_auto">Autom. ausblenden</string>
     <string name="tab_bar_mode_always">Immer an</string>
-    <string name="tab_bar_mode_desc">Wählen Sie, ob die horizontale Tab-Leiste ausgeblendet oder fixiert werden soll</string>
     <string name="tab_bar_enable_label">Tab-Leiste</string>
     <string name="tab_bar_enable_desc">Horizontale Leiste für geöffnete Tabs direkt über dem Browser aktivieren</string>
     <string name="forward_button">Vorwärts</string>
@@ -110,7 +103,6 @@
     <string name="desktop_mode_label">Desktop-Modus</string>
     <string name="desktop_zoom_label">Desktop-Zoom: %d%%</string>
     <string name="mobile_zoom_label">Mobil-Zoom: %d%%</string>
-    <string name="mobile_zoom_desc">Zoom von Webseiten im Mobilmodus anpassen</string>
     <string name="adblock_label">AdBlock</string>
     <string name="adblock_desc">Aufdringliche Werbung und Tracker blockieren</string>
     <string name="adblock_youtube_label">YouTube AdBlock &amp; Speed</string>
@@ -125,7 +117,6 @@
     <string name="force_english_label">Englische Sprache erzwingen</string>
     <string name="force_english_desc">Immer Englisch verwenden, unabhängig von der Systemsprache</string>
     <string name="search_engine_label">Standard-Suchmaschine</string>
-    <string name="search_engine_desc">Suchmaschine für die Schnellsuche auswählen</string>
     <string name="search_engine_custom_on">Benutzerdefinierte Suchmaschine aktiv</string>
     <string name="search_engine_custom_off">Standard: Google</string>
     <string name="search_engine_selection_label">Suchmaschine auswählen:</string>
@@ -183,45 +174,22 @@
     <string name="update_not_newer">Diese oder eine neuere Version ist bereits installiert</string>
     <string name="update_unreadable">Das heruntergeladene Update konnte nicht gelesen werden: Versuche es erneut oder lade es von der Release-Seite herunter</string>
     <string name="update_ready_title">OrionWeb-Update bereit</string>
-    <string name="update_ready_text">Tippen, um es mit KingInstaller zu installieren</string>
-    <string name="kinginstaller_not_found">KingInstaller nicht gefunden! Update abgebrochen, um die Android Auto-Sichtbarkeit zu wahren.</string>
+    <string name="update_ready_text">Zum Installieren tippen</string>
 
-    <string name="settings_footer_github">GitHub-Projekt</string>
-    <string name="github_label">GitHub</string>
     <string name="refresh_cache">Cache-Größe aktualisieren</string>
-    <string name="paypal_label" translatable="false">PayPal</string>
-    <string name="buymeacoffee_label" translatable="false">Buy Me a Coffee</string>
-    <string name="settings_footer_donation">Wenn Ihnen das Projekt gefällt, können Sie mir einen Kaffee spendieren, um die Stunden verlorenen Schlafs zu unterstützen, die in diesem Code und beim Streit mit Gemini stecken 😂</string>
 
     <!-- URLs & Defaults (Not for translation) -->
-    <string name="url_paypal" translatable="false">https://www.paypal.com/paypalme/FCaronte/4</string>
-    <string name="url_buymeacoffee" translatable="false">https://buymeacoffee.com/fcaronte</string>
 
     <!-- Default Favorites -->
     <string name="favorite_default_name_0" translatable="false">Media</string>
-    <string name="favorite_default_url_0" translatable="false">https://player.local/</string>
     <string name="favorite_default_name_1" translatable="false">IPTV</string>
-    <string name="favorite_default_url_1" translatable="false">https://player.local/tv</string>
     <string name="favorite_default_name_2" translatable="false">Radio</string>
-    <string name="favorite_default_url_2" translatable="false">https://player.local/radio</string>
     <string name="favorite_default_name_3" translatable="false">Google</string>
     <string name="favorite_default_url_3" translatable="false">https://www.google.com</string>
     <string name="favorite_default_name_4" translatable="false">YouTube</string>
     <string name="favorite_default_url_4" translatable="false">https://www.youtube.com</string>
     <string name="favorite_default_name_5" translatable="false">YouTube Music</string>
     <string name="favorite_default_url_5" translatable="false">https://music.youtube.com</string>
-    <string name="favorite_default_name_6" translatable="false">WhatsApp</string>
-    <string name="favorite_default_url_6" translatable="false">https://web.whatsapp.com</string>
-    <string name="favorite_default_name_7" translatable="false">Spotify</string>
-    <string name="favorite_default_url_7" translatable="false">https://open.spotify.com</string>
-    <string name="favorite_default_name_8" translatable="false">Telegram</string>
-    <string name="favorite_default_url_8" translatable="false">https://web.telegram.org</string>
-    <string name="favorite_default_name_9" translatable="false">YouTube Kids</string>
-    <string name="favorite_default_url_9" translatable="false">https://www.youtubekids.com</string>
-    <string name="favorite_default_name_10" translatable="false">Zappr</string>
-    <string name="favorite_default_url_10" translatable="false">https://zappr.stream/</string>
-    <string name="favorite_default_name_11" translatable="false">Poki</string>
-    <string name="favorite_default_url_11" translatable="false">https://poki.com</string>
 
     <!-- Search Engines -->
     <string name="google_base_url" translatable="false">https://www.google.com/search?q=</string>
@@ -235,8 +203,6 @@
 
     <!-- Reset Favorites -->
     <string name="reset_favorites_label">Standard-Favoriten zurücksetzen</string>
-    <string name="reset_favorites_desc">Startbildschirm-Favoriten auf die ursprünglichen Standardseiten zurücksetzen</string>
-    <string name="add_missing_favorites_label">Neue Favoriten laden</string>
     <string name="add_missing_favorites_desc">Fehlende Standard-Sites zur aktuellen Liste hinzufügen, ohne sie zurückzusetzen</string>
     <string name="reset_button">Zurücksetzen</string>
     <string name="add_button">Hinzufügen</string>
@@ -249,8 +215,6 @@
     <string name="export_settings_label">Einstellungen &amp; Lesezeichen exportieren</string>
     <string name="export_settings_desc">Speichert Lesezeichen, Einstellungen, TV-, Radio- und Podcast-Listen, Lieblingssender, abonnierte Podcasts, AdBlock und Website-Berechtigungen in einer Datei. Die Datei enthält auch Adressen und Passwörter der Listen: Geben Sie sie nicht weiter.</string>
     <string name="export_button">Exportieren</string>
-    <string name="import_settings_label">Einstellungen &amp; Lesezeichen importieren</string>
-    <string name="import_settings_desc">Lesezeichen und Einstellungen aus einer Sicherungsdatei wiederherstellen</string>
     <string name="import_button">Importieren</string>
     <string name="backup_success">Sicherung gespeichert.</string>
     <string name="backup_error">Sicherung fehlgeschlagen.</string>
@@ -496,7 +460,6 @@
     <string name="podcast_rss_error">Ungültiger oder nicht erreichbarer Feed</string>
     <string name="podcast_opml_error">Datei kann nicht gelesen werden. Wähle eine zugängliche OPML-Datei.</string>
     <!-- Altre App: le app del telefono sullo schermo virtuale (Shizuku) -->
-    <string name="favorite_default_name_13">Weitere Apps</string>
     <string name="vapp_tile_label">App vom Telefon</string>
     <string name="apps_title">Weitere Apps</string>
     <string name="apps_search">Apps suchen</string>
@@ -516,8 +479,6 @@
     <string name="vapp_keyboard">Tastatur</string>
     <string name="vapp_standby_now">Bildschirm des Telefons abdunkeln</string>
     <string name="vapp_close">App schließen</string>
-    <string name="vapp_sidebar_show">Leiste einblenden</string>
-    <string name="vapp_sidebar_hide">Leiste ausblenden</string>
     <string name="dock_turn_off">Seitenleiste ausschalten (zurück zum runden Menü)</string>
     <string name="dock_more">Weitere Tasten</string>
     <string name="vapp_phone_asleep">Das Telefon ist in den Ruhezustand gegangen. Tippe auf den Autobildschirm, um es aufzuwecken.</string>
@@ -574,8 +535,6 @@
     <string name="vapp_mirror_waiting_consent">Erlaube die Bildschirmfreigabe auf dem Telefon und lass den Bildschirm eingeschaltet</string>
     <string name="vapp_mirror_rotate">Drehen</string>
     <string name="vapp_mirror_recents">Letzte Apps</string>
-    <string name="vapp_mirror_brightness_down">Helligkeit verringern</string>
-    <string name="vapp_mirror_brightness_up">Helligkeit erhöhen</string>
     <string name="vapp_mirror_brightness">Helligkeit</string>
     <string name="vapp_mirror_overlay_label">Über anderen Apps anzeigen (automatisches Abdunkeln)</string>
     <string name="vapp_mirror_overlay_desc">Lässt das Mirroring den echten Bildschirm des Telefons von selbst abdunkeln, nachdem er eine Weile nicht berührt wurde, und beim ersten Tippen sofort wieder aufhellen.</string>
@@ -665,8 +624,6 @@
     <string name="phone_access_off">Zugriff auf Benachrichtigungen ist noch nicht erlaubt</string>
     <string name="phone_hide_text_label">Text der Nachrichten ausblenden</string>
     <string name="phone_hide_text_desc">Auf der Seite sieht man nur, wer geschrieben hat, nicht was: nützlich mit Mitfahrern im Auto. Auch das Vorlesen ist aus.</string>
-    <string name="favorite_default_name_14">Nachrichten</string>
-    <string name="favorite_default_name_15">Telefon</string>
     <string name="phone_calls_no_permission">Zum Annehmen und Anrufen braucht OrionWeb Berechtigungen: am Telefon unter Einstellungen > Telefon und Nachrichten auf «Anrufe erlauben» tippen.</string>
     <string name="phone_calls_incoming">Eingehender Anruf</string>
     <string name="phone_calls_in_progress">Im Gespräch</string>
@@ -906,8 +863,6 @@
     <string name="settings_category_direct_advanced">Erweitert und Tests</string>
     <string name="direct_advanced_intro">Hier ist nichts nötig, um den Direktmodus zu nutzen: für den Fall, dass etwas nicht klappt, oder zum Testen ohne Auto.</string>
     <string name="direct_intro">OrionWeb ersetzt Android Auto und spricht selbst mit dem Auto, ohne dessen Einschränkungen. Experimentell: funktioniert nicht in jedem Auto. Einschalten und den drei Schritten folgen.</string>
-    <string name="direct_step_cert">1. Zertifikat</string>
-    <string name="direct_step_cert_desc">Viele Autos akzeptieren nur ein Telefon mit dem Zertifikat von Android Auto. Einmal herunterladen.</string>
     <string name="direct_step_perm">1. Berechtigungen</string>
     <string name="direct_step_perm_desc">Erlaube, was OrionWeb verlangt: Bluetooth und Geräte in der Nähe.</string>
     <string name="direct_step_car">2. Dein Auto</string>

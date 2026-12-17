@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.fcaronte.aabrowser">
+    package="com.orionweb.app">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -54,8 +54,9 @@
         tools:node="remove" />
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <queries>
-        <package android:name="com.example.kinginstaller" />
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.google.android.projection.gearhead" />
         <package android:name="moe.shizuku.manager" />
